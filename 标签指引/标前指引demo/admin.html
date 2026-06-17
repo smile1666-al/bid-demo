@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>标前指引工具 · 数据后台</title>
+<style>
+  :root{
+    --brand:#2B6CF6; --brand-d:#1f57d6; --text:#1e2533; --sub:#6b7280;
+    --line:#e6eaf2; --card:#fff; --bg:#f4f6fb; --chip:#eef3ff;
+    --ok:#107C41; --warn:#b9770a; --bad:#c0392b; --mute:#7a7f8c;
+    --shadow:0 1px 3px rgba(20,30,50,.06),0 6px 20px rgba(20,30,50,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+  a{color:var(--brand);text-decoration:none}
+  /* 布局 */
+  .layout{display:flex;min-height:100vh}
+  .side{width:228px;background:#0f1830;color:#cdd6e8;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+  .side .logo{padding:18px 20px;font-size:16px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  .side .logo small{display:block;font-size:11px;color:#7e8aa6;font-weight:400;margin-top:3px}
+  .nav{flex:1;overflow:auto;padding:8px 0}
+  .nav .grp{padding:14px 20px 6px;font-size:11px;letter-spacing:.08em;color:#6b779a;text-transform:uppercase}
+  .nav a{display:flex;align-items:center;gap:9px;padding:9px 20px;color:#cdd6e8;font-size:13.5px;cursor:pointer;border-left:3px solid transparent}
+  .nav a:hover{background:rgba(255,255,255,.05)}
+  .nav a.on{background:rgba(43,108,246,.18);border-left-color:var(--brand);color:#fff}
+  .nav a .cnt{margin-left:auto;font-size:11px;background:rgba(255,255,255,.12);padding:1px 7px;border-radius:9px;color:#aeb9d6}
+  .side .foot{padding:12px 20px;border-top:1px solid rgba(255,255,255,.08);font-size:12px}
+  .side .foot a{display:block;text-align:center;background:rgba(43,108,246,.22);color:#dbe6ff;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:600}
+  .side .foot a:hover{background:rgba(43,108,246,.4);color:#fff}
+  .backbtn{display:inline-flex;align-items:center;gap:5px;background:var(--brand,#2b6cf6);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px}
+  .backbtn:hover{filter:brightness(1.08)}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .topbar{height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:20}
+  .topbar .crumb{font-size:13px;color:var(--sub)}
+  .topbar .crumb b{color:var(--text);font-size:15px}
+  .topbar .ops{display:flex;gap:8px;align-items:center}
+  .content{padding:22px;overflow:auto}
+  /* 通用按钮 */
+  .btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;transition:.15s}
+  .btn:hover{border-color:#c7d2ea;background:#f7faff}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-d)}
+  .btn.danger{color:var(--bad);border-color:#f0c6c0}
+  .btn.danger:hover{background:#fdf2f0}
+  .btn.sm{padding:4px 10px;font-size:12px}
+  .btn.ghost{border:none;background:transparent;color:var(--brand);padding:4px 8px}
+  /* 卡片/概览 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .k{font-size:12px;color:var(--sub)}
+  .stat .v{font-size:26px;font-weight:700;margin-top:4px}
+  .stat .v small{font-size:13px;font-weight:500;color:var(--sub)}
+  .stat.warn .v{color:var(--warn)}
+  .stat.bad .v{color:var(--bad)}
+  /* 工具条 */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+  .panel-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .panel-bar .desc{font-size:12.5px;color:var(--sub);flex:1;min-width:160px}
+  .panel-bar input.search,.panel-bar select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;background:#fff;color:var(--text)}
+  .panel-bar input.search{width:240px}
+  /* 分类筛选按钮条 */
+  .cattabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px 0}
+  .cattabs button{border:1px solid var(--line);background:#fff;color:var(--sub);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:13px;transition:.15s}
+  .cattabs button:hover{border-color:#c7d2ea;background:#f7faff}
+  .cattabs button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .cattabs button .cnum{opacity:.7;font-size:12px;margin-left:2px}
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead th{background:#f7f9fd;text-align:left;padding:10px 14px;font-weight:600;color:#41506b;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+  .thf{display:block;margin-top:6px;width:100%;min-width:88px;font-size:12px;font-weight:400;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#41506b;cursor:pointer}
+  .thf.on{border-color:#3b6cf6;color:#3b6cf6;background:#eef3ff}
+  tbody td{padding:10px 14px;border-bottom:1px solid #f0f3f9;vertical-align:top}
+  tbody tr:hover{background:#fafcff}
+  .tag{display:inline-block;background:var(--chip);color:var(--brand);padding:2px 8px;border-radius:6px;font-size:11.5px;margin:1px 3px 1px 0}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600}
+  .pill.ok{background:#e7f6ee;color:var(--ok)} .pill.warn{background:#fbf1dd;color:var(--warn)}
+  .pill.bad{background:#fdebe8;color:var(--bad)} .pill.mute{background:#eef0f4;color:var(--mute)}
+  .rowops{display:flex;gap:4px;white-space:nowrap}
+  .clip1{max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}
+  .pager{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+  .pager .pginfo{font-size:12.5px;color:var(--sub)}
+  .pager .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .empty{padding:40px;text-align:center;color:var(--sub)}
+  .muted{color:var(--sub)}
+  .expiring{color:var(--warn);font-weight:600}
+  .expired{color:var(--bad);font-weight:600}
+  /* 弹窗 */
+  .mask{position:fixed;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:60;overflow:auto}
+  .mask.hidden{display:none}
+  .dialog{background:#fff;border-radius:14px;width:100%;max-width:680px;box-shadow:0 12px 48px rgba(20,30,50,.28);animation:pop .16s ease}
+  @keyframes pop{from{transform:translateY(8px);opacity:.7}to{transform:none;opacity:1}}
+  .dialog-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .dialog-h h3{margin:0;font-size:16px}
+  .dialog-b{padding:18px 20px;max-height:64vh;overflow:auto}
+  .dialog-f{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fld{display:flex;flex-direction:column;gap:5px}
+  .fld.full{grid-column:1/-1}
+  .fld label{font-size:12.5px;color:#41506b;font-weight:600}
+  .fld label .req{color:var(--bad)}
+  .fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--text);background:#fff}
+  .fld textarea{min-height:70px;resize:vertical}
+  .fld .hint{font-size:11px;color:var(--sub)}
+  .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+  .switch input{width:auto}
+  .modal-close{border:none;background:#f1f4f9;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;color:var(--sub)}
+  .modal-close:hover{background:#e6ebf3;color:var(--text)}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#1e2533;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:90;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+  @media(max-width:860px){.side{width:64px}.side .logo small,.nav .grp,.nav a span.lbl,.side .foot{display:none}.nav a{justify-content:center}.nav a .cnt{display:none}.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <!-- 侧边导航 -->
+  <aside class="side">
+    <div class="logo">标前指引 · 数据后台<small>资质与规则维护中心</small></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot"><a href="index.html">← 返回前台分析工具</a></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="crumb">数据后台 / <b id="crumb">概览</b></div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="ops" id="topOps"></div>
+        <a class="backbtn" href="index.html">← 返回前台</a>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- 编辑弹窗 -->
+<div class="mask hidden" id="editMask">
+  <div class="dialog">
+    <div class="dialog-h"><h3 id="dlgTitle">编辑</h3><button class="modal-close" id="dlgClose">✕</button></div>
+    <div class="dialog-b"><div class="form-grid" id="formGrid"></div></div>
+    <div class="dialog-f">
+      <button class="btn" id="dlgCancel">取消</button>
+      <button class="btn primary" id="dlgSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div class="mask hidden" id="confirmMask">
+  <div class="dialog" style="max-width:420px">
+    <div class="dialog-h"><h3 id="confirmTitle">确认删除</h3><button class="modal-close" id="confirmClose">✕</button></div>
+    <div class="dialog-b"><p id="confirmText" style="margin:0;line-height:1.7;color:var(--text)"></p></div>
+    <div class="dialog-f">
+      <button class="btn" id="confirmCancel">取消</button>
+      <button class="btn danger" id="confirmOk">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept=".csv" style="display:none" />
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== 工具 ===================== */
+const $=(s,p=document)=>p.querySelector(s);
+const $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const uid=p=>p+"_"+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800);}
+function daysTo(d){if(!d||d==="长期")return 99999;const t=new Date(d);if(isNaN(t))return 99999;return Math.ceil((t-new Date())/86400000);}
+function validBadge(validTo){
+  const d=daysTo(validTo);
+  if(validTo==="长期"||d>=99999) return `<span class="muted">长期</span>`;
+  if(d<0) return `<span class="expired">${esc(validTo)}（已过期）</span>`;
+  if(d<120) return `<span class="expiring">${esc(validTo)}（${d}天）</span>`;
+  return esc(validTo);
+}
+
+/* ===================== 种子数据（首次写入 localStorage） ===================== */
+const SCOPES=["云计算/IaaS","数据库","安全产品","音视频"];
+const SEED={
+  qualification:[
+    {id:"q1",name:"ISO/IEC 27001 信息安全管理体系认证",aliases:["ISO27001","27001"],category:"公司资质",subCategory:"可信认证类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2027-03-01",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q2",name:"等保三级备案证明",aliases:["等保三级","等级保护三级"],category:"产品资质",subCategory:"产品认证",scopes:["云计算/IaaS","数据库"],level:"三级",validTo:"2026-08-15",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q3",name:"可信云服务认证",aliases:["可信云"],category:"产品资质",subCategory:"可信认证类",scopes:["云计算/IaaS"],level:"金牌",validTo:"2026-06-20",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q4",name:"ITSS 信息技术服务运行维护标准符合性证书",aliases:["ITSS"],category:"公司资质",subCategory:"产品能力类",scopes:["云计算/IaaS"],level:"一级",validTo:"2028-01-10",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q5",name:"CMMI 5 级认证",aliases:["CMMI5","CMMI L5"],category:"公司资质",subCategory:"产品能力类",scopes:["云计算/IaaS"],level:"L5",validTo:"2027-11-30",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q6",name:"注册资本不低于 5000 万元",aliases:["注册资本"],category:"公司资质",subCategory:"",scopes:["云计算/IaaS"],level:"满足",validTo:"长期",entity:"腾讯云计算（北京）有限责任公司",sensitive:true,sensitiveDim:["注册资金"],proofUrl:"#",status:"生效"},
+    {id:"q7",name:"软件产品登记证书（TDSQL）",aliases:["软件产品登记"],category:"产品资质",subCategory:"产品评测类",scopes:["数据库"],level:"有效",validTo:"2026-12-01",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q8",name:"成立年限满 5 年",aliases:[],category:"公司资质",subCategory:"",scopes:["数据库"],level:"满足",validTo:"长期",entity:"腾讯云计算（北京）有限责任公司",sensitive:true,sensitiveDim:["注册年限"],proofUrl:"#",status:"生效"},
+    {id:"q9",name:"国家信息安全等级保护测评资质",aliases:["等级保护测评"],category:"公司资质",subCategory:"可信认证类",scopes:["安全产品"],level:"有效",validTo:"2027-02-01",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q10",name:"销售许可证（安全专用产品）",aliases:["销售许可证"],category:"产品资质",subCategory:"产品认证",scopes:["安全产品"],level:"有效",validTo:"2026-05-30",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q11",name:"增值电信业务经营许可证",aliases:["增值电信"],category:"公司资质",subCategory:"产品认证",scopes:["音视频"],level:"有效",validTo:"2027-07-01",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q12",name:"【等保测评】云计算北京-腾讯公有云IaaS服务平台3级等级保护备案证明",aliases:["等保三级","等保","公有云IaaS","IaaS等保"],category:"产品资质",subCategory:"产品认证",scopes:["云计算/IaaS"],level:"三级",validTo:"2027-04-15",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q13",name:"【等保测评】云计算北京-腾讯公有云SaaS服务平台3级等级保护备案证明",aliases:["等保三级","等保","公有云SaaS","SaaS等保"],category:"产品资质",subCategory:"产品认证",scopes:["云计算/IaaS"],level:"三级",validTo:"2027-04-15",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q14",name:"【等保测评】云计算北京-腾讯公有云PaaS服务平台3级等级保护备案证明",aliases:["等保三级","等保","公有云PaaS","PaaS等保"],category:"产品资质",subCategory:"产品认证",scopes:["云计算/IaaS"],level:"三级",validTo:"2027-04-15",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q15",name:"【等保测评】云计算北京-腾讯云金融专区PaaS服务平台4级等级保护备案证明",aliases:["等保四级","等保","金融专区PaaS","金融云"],category:"产品资质",subCategory:"产品认证",scopes:["云计算/IaaS"],level:"四级",validTo:"2027-09-30",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q16",name:"【等保测评】云计算北京-腾讯云金融专区IaaS服务平台4级等级保护备案证明",aliases:["等保四级","等保","金融专区IaaS","金融云"],category:"产品资质",subCategory:"产品认证",scopes:["云计算/IaaS"],level:"四级",validTo:"2027-09-30",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q17",name:"【等保测评】云计算北京-腾讯金融云平台4级等级保护备案证明",aliases:["等保四级","等保","金融云平台","金融云"],category:"产品资质",subCategory:"产品认证",scopes:["云计算/IaaS"],level:"四级",validTo:"2027-09-30",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q18",name:"【等保测评】云计算北京-腾讯专有云TCE平台3级等级保护备案证明",aliases:["等保三级","等保","专有云","TCE等保"],category:"产品资质",subCategory:"产品认证",scopes:["云计算/IaaS"],level:"三级",validTo:"2027-06-20",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"q19",name:"【通用可信云】云计算北京-专有云能力综合水平评估检验证书-腾讯专有云TCE V3（自建模式）",aliases:["可信云","通用可信云","专有云能力评估","TCE V3"],category:"产品资质",subCategory:"可信认证类",scopes:["云计算/IaaS"],level:"综合",validTo:"2027-08-01",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc1",name:"【营业执照】云计算北京-营业执照-2024-07-26",aliases:["营业执照"],category:"公司资质",subCategory:"经营许可类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2030-10-20",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc2",name:"【ISO体系】云计算北京-ISO9001(GBT19001)质量管理体系认证证书",aliases:["ISO9001","GBT19001","质量管理体系"],category:"公司资质",subCategory:"体系认证类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2028-03-01",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc3",name:"【国内许可】云计算北京-增值电信业务经营许可证（IDC ISP全国）",aliases:["增值电信","IDC","ISP","电信业务经营许可证"],category:"公司资质",subCategory:"经营许可类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2028-11-14",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc4",name:"【ISO体系】云计算北京-ISO27001信息安全管理体系(CNAS)认证证书-国内售前询价/投标推荐",aliases:["ISO27001","27001","信息安全管理体系","CNAS"],category:"公司资质",subCategory:"体系认证类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2028-10-10",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc5",name:"【ISO体系】云计算北京-ISO27001信息安全管理体系(UKAS)认证证书-海外售前询价/投标推荐",aliases:["ISO27001","27001","信息安全管理体系","UKAS"],category:"公司资质",subCategory:"体系认证类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2028-10-10",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc6",name:"【ISO体系】云计算北京-ISO20000信息技术服务管理体系认证证书",aliases:["ISO20000","信息技术服务管理体系","ITSMS"],category:"公司资质",subCategory:"体系认证类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2028-12-18",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc7",name:"【ISO体系】云计算北京-ISO22301业务连续性管理体系认证证书",aliases:["ISO22301","业务连续性管理体系"],category:"公司资质",subCategory:"体系认证类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2028-03-30",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc8",name:"【企业能力】云计算北京-云产品部分软件能力成熟度级别5（CMMI5级）Development V3.0（五级）",aliases:["CMMI5","CMMI","软件能力成熟度"],category:"公司资质",subCategory:"企业认证类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"五级",validTo:"2028-09-25",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc9",name:"【财务审计】云计算北京-2022年.pdf",aliases:["财务审计","财务报告","审计报告"],category:"公司资质",subCategory:"财务文档类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2060-12-31",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+    {id:"qc10",name:"【ISO体系】云计算北京-ISO27017云服务信息安全管理认证证书",aliases:["ISO27017","云服务信息安全"],category:"公司资质",subCategory:"体系认证类",scopes:["云计算/IaaS","数据库","安全产品","音视频"],level:"有效",validTo:"2028-10-10",entity:"腾讯云计算（北京）有限责任公司",sensitive:false,sensitiveDim:[],proofUrl:"#",status:"生效"},
+  ],
+  sensitive:[
+    {id:"s1",name:"注册资本不低于 5000 万元",dims:["注册资金"],applyConditions:"政府采购 + 财政资金 → 硬剔除",applyRequire:"实缴/认缴注册资本达到 5000 万元，提供营业执照及验资报告"},
+    {id:"s2",name:"成立年限满 5 年",dims:["注册年限"],applyConditions:"政府采购 + 财政资金 → 硬剔除；央国企可双口径",applyRequire:"企业成立满 5 年，以营业执照登记日期为准"},
+    {id:"s3",name:"近三年财务审计报告（净资产为正）",dims:["财务状况"],applyConditions:"政府采购口径下视为限制性条款",applyRequire:"提供近三年经审计的财务报告，净资产为正"},
+    {id:"s4",name:"专职技术人员不少于 50 人",dims:["人员数量"],applyConditions:"政府采购口径下视为限制性条款",applyRequire:"提供不少于 50 人的专职技术人员社保缴纳证明及劳动合同"},
+    {id:"s5",name:"可信云服务认证",dims:["特定认证指向"],applyConditions:"政府采购 + 财政资金 → 硬剔除（不可要求）；一般企业可检索/使用",applyRequire:"通过中国信通院可信云服务能力评估，取得对应等级认证"},
+    {id:"s6",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO27017云服务信息安全管理认证证书 副本(1760149500860).pdf",dims:[],applyConditions:"",applyRequire:"1、申请认证的组织应建立符合ISO 27017云服务安全管理体系标准要求的文件化信息；\n2、在申请认证之前应完成内部审核和管理评审，并保证体系有效、充分运行三个月以上；\n3、组织应向认证机构提供业务连续性管理体系运行的充分信息，对于多现场应说明各现场的认证范围、地址及人员分布等情况，认证机构将以抽样的方式对多现场进行审核。"},
+    {id:"s7",name:"【企业认证】-云计算北京-信息安全服务资质证书（数据安全类一级）（基本执行级）（A类）-20231208～20261207（无水印版）.pdf",dims:["人员数量","业绩要求"],applyConditions:"",applyRequire:"1.基本资格要求：申请信息安全服务（数据安全类一级）资质的组织必须是一个独立的实体，具有工商行政管理部门颁发的营业执照，并遵守国家现行法律法规。\n2.基本能力要求：组织与管理要求，技术能力要求，人员构成与素质要求（必须有4名以上(含4名)专职的注册信息安全专业人员(CISP)。），设备、设施与环境要求，规模与资产要求，业绩要求（近3年内在数据安全服务方面，没有出现验收未通过的情况。）\n详细申请条件见：http://www.itsec.gov.cn/fwzz/fsqsxz/201711/P020231025504229146716.doc"},
+    {id:"s8",name:"【企业认证】云计算北京-信息系统建设和服务能力等级证书（CS3）.pdf",dims:["注册年限"],applyConditions:"",applyRequire:"1、具有独立企业法人地位，从事信息系统建设和服务业务1年以上；\n2、社会信誉良好，有良好的资信和公众形象，有良好的知识产权保护意识，近三年无触犯国家法律法规的行为，无经营异常或严重违法失信行为，无不正当竞争行为；\n3、能够提供充分满足战略管理、业务运营、基础保障、改进创新等能力要求的真实性、适宜性和有效性证据；"},
+    {id:"s9",name:"【企业认证】云计算北京-ITSS信息技术服务标准云服务（SAAS云）（一级）.pdf",dims:["持证年限"],applyConditions:"",applyRequire:"一、申请基本门槛条件（根据《云计算服务标准符合性评估实施细则》）：\n持证年限要求：必须持有 SaaS 云服务二级证书满 1 年以上（ITSS 云服务一、二级无法直接初办，必须逐级晋升）。\n体系运行时间：已按 ITSS 云服务一级指标体系要求建立完整的云计算服务能力体系，且体系已有效运行 6 个月以上。\n企业基本合规：具有独立法人地位，无重大违法违规记录，财务状况良好。\n二、核心能力指标要求：\n1.人员：拥有足够规模的 SaaS 研发及运维专业技术团队，成员具备相应岗位技能证书（如 ITSS 工程师、项目经理），具备人员培训、绩效考核及梯队建设机制。\n2.资源：拥有支撑高并发、高可用 SaaS 服务的服务器、网络、存储等基础设施或可靠的底层 IaaS 资源，具备高级别网络安全防护能力（通常要求通过等保三级）及完善的数据备份、异地容灾机制。\n3.技术：SaaS 产品必须拥有自主知识产权（多项软件著作权或专利），具备微服务架构、多租户隔离、高扩展性等成熟架构，并具备自动化运维和持续交付（CI/CD）能力。"},
+    {id:"s10",name:"【商品售后服务认证】云计算北京-商品售后服务认证证书-GBT 27922-2011商品售后服务评价体系五星级.pdf",dims:[],applyConditions:"",applyRequire:"1）企业需持有工商行政管理部门颁发的《企业法人营业执照》等有效资质文件；\n2）申请方应按照GB/T27922-2011的要求在组织内建立售后服务评价体系，并实施运行至少3个月以上；\n3）至少完成一次内部审核，并进行了有效的管理评审；\n4）管理体系运行期间及建立体系前的一年内未受到主管部门行政处罚。"},
+    {id:"s11",name:"【ISO认证】云计算北京-ISO45001：2018职业健康安全管理体系认证证书（中英版）.pdf",dims:["注册年限"],applyConditions:"",applyRequire:"1、拥有身份证明：营业执照或事业单位登记证书均可；\n2、成立时间满足3个月；\n3、有正常运营；"},
+    {id:"s12",name:"【安全或隐私认证】-腾讯云计算(北京)有限责任公司-ISO23244区块链和分布式账本中的隐私和个人可识别信息保护认证.pdf",dims:[],applyConditions:"",applyRequire:"1）企业需持有工商行政管理部门颁发的《企业法人营业执照》等有效资质文件；\n2）申请方应按照国际有效标准（ISO 23244）的要求在组织内实施运行至少3个月以上；\n3）至少完成一次内部审核，并进行了有效的管理评审；\n4）企业需要已经申请通过ISO27001信息安全认证并在认证有效期内。"},
+    {id:"s13",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO27701隐私信息管理体系认证（智慧出行）证书-CC4.pdf",dims:[],applyConditions:"",applyRequire:"1、具备独立的法人资格或经独立的法人授权的组织；\n2、组织处于正常运营状况。"},
+    {id:"s14",name:"【企业认证】云计算北京-ITSS信息技术服务标准云服务（IAAS私有云）（一级）.pdf",dims:["持证年限"],applyConditions:"",applyRequire:"ITSS 云服务能力成熟度模型（IaaS 私有云）（一级）相较 SaaS 一级，在硬件资源管理、网络与虚拟化技术、物理与数据安全、私有化部署定制化服务能力上要求更严苛。\n一、申请基本门槛条件：\n持证年限要求：必须持有 IaaS 云服务（私有云）二级证书满 1 年以上（不支持直接初办，须二级升一级逐级晋升）。\n体系运行时间：已按 ITSS 云服务一级（IaaS 专用指标）要求建立完整的私有云服务能力体系，且体系连续有效运行 6 个月以上。\n主体基本合规：具有独立法人地位，无重大违法违规记录，财务状况健康。\n二、核心能力指标要求（IaaS 私有云专向）：\n1.技术与架构：IaaS 平台须拥有自主知识产权（多项核心软件著作权或专利），具备计算/存储/网络虚拟化（SDN）及云管理平台（CMP）自主研发或深度定制能力；私有云须具备高可用（HA）架构，支持跨机房、跨地域灾备恢复，提供低 RTO/RPO 技术证明。\n2.资源与基础设施：具备对大型数据中心基础设施（风火水电、精密空调、UPS）的运维管理能力，或对客户现场环境提出标准化资源基线要求；需通过等保三级或以上认证，具备边界防护、态势感知、漏洞扫描及数据脱敏等安全工具与资源。\n3.人员与团队：拥有规模化、专业化的 IaaS 研发、架构设计及交付运维团队，持有 ITSS 工程师/项目经理、高级云计算架构师、网络/存储专家等资质；具备完善的人力资源管理和内训机制及高级专家队伍。"},
+    {id:"s15",name:"【企业认证】云计算北京-GBT29490-2023知识产权合规管理体系认证证书.pdf",dims:["注册年限","知识产权"],applyConditions:"",applyRequire:"1、企业申请知识产权贯标认证时须注册成立半年以上；\n2、企业需满足一件或以上的知识产权（商标、专利、版权，其中最常用的是发明专利、软件著作权等；暂无知识产权但已建立知识产权管理体系或运行并持续改进的，可具备同等申报资格）；\n3、不限所在行业、不限企业规模、不限申请时间；已获得贯标项目补助的，不能重复获得该项资金奖励；\n4、已按 GB/T 29490-2013 标准建立企业知识产权管理体系，且已有效实施运行至少三个月以上并形成文件；\n5、已完成至少一次内部审核和管理评审；\n6、知识产权管理体系运行期间（含建立体系前一年）未受到相应主管部门行政处罚。"},
+    {id:"s16",name:"【ISO认证】云计算北京-ISO37001：2025云计算及互联网服务所涉及的反贿赂管理体系认证证书.pdf",dims:[],applyConditions:"",applyRequire:"合法的法人资格：申请单位必须具有合法的营业执照、组织机构代码证等，且经营范围涵盖申请认证的业务。\n合法经营无重大违法：企业在申请前一段时期内（通常 1-3 年）无重大贿赂、腐败、欺诈等违法违规记录，未受重大行政处罚或刑事调查。\n体系有效运行时间：按 ISO 37001 标准建立完整反贿赂管理体系，且体系已实际运行至少 3 个月以上。\n完成全套内审与管评：申请前完成至少一次全面内部审核和管理评审。"},
+    {id:"s17",name:"【企业认证】云计算北京CCRC信息安全服务资质认证证书信息安全(软件安全开发三级)20250708～20280707_CCRC-2025-ISV-SD-1627.pdf",dims:["注册年限","财务状况"],applyConditions:"",applyRequire:"合法的法人资格：申请单位必须在境内登记注册，持有有效的营业执照。\n行业运营年限：必须从事软件开发或信息技术服务 1 年以上。\n财务资信：产权明晰，经营状况良好，须提供近 1 年的财务审计报告。\n管理体系：建立符合 CCRC 软件安全开发三级标准的服务管理体系，且体系已连续有效运行 3 个月以上。"},
+    {id:"s18",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO28000 管理体系认证证书.pdf",dims:[],applyConditions:"",applyRequire:"1）企业需持有工商行政管理部门颁发的《企业法人营业执照》等有效资质文件；\n2）申请方应按照国际有效标准（ISO 28000）的要求在组织内建立供应链安全管理体系，并实施运行至少3个月以上；\n3）至少完成一次内部审核，并进行了有效的管理评审；\n4）管理体系运行期间及建立体系前的一年内未受到主管部门行政处罚。"},
+    {id:"s19",name:"数据安全管理认证（DSM)证书-腾讯公有云-腾讯云计算（北京）有限责任公司.pdf",dims:[],applyConditions:"",applyRequire:"申请认证条件：组织建立了符合相关国家标准（如 GB/T 35273）要求的文件化数据安全管理体系；该体系在确定的范围内已实际运行了足够的时间（通常 3-6 个月以上），并能提供运行的有效证据；组织完成了必要的内审和管理评审；不存在严重的负面事件历史；准备好接受认证审核流程。"},
+    {id:"s20",name:"【ISO认证】云计算北京-ISO50001（GBT23331、RBT101）能源管理体系认证证书2025.pdf",dims:[],applyConditions:"",applyRequire:"依据 2014《能源管理体系认证规则》：\n6.1.1 取得国家工商行政管理部门或有关机构注册登记的法人资格或其组成部分；\n6.1.2 按照 GB/T 23331《能源管理体系要求》标准及相应行业认证要求建立能源管理体系且正常运行至少六个月以上；\n6.1.3 取得相关法律法规规定的行政许可文件（适用时）；\n6.1.4 组织遵守有关主管部门对能源管理方面要求的信息（适用时）；\n6.1.5 组织承诺获得认证后发生与能源有关的重大事故将及时向认证机构报告。"},
+    {id:"s21",name:"【ISO认证】云计算北京-ISO37301：2021云计算及互联网服务所涉及的反贿赂的合规管理体系认证证书.pdf",dims:[],applyConditions:"",applyRequire:"合法的法人资格：申请单位必须持有有效的营业执照，具有独立的法人资格。\n体系运行时间：按 ISO 37301 标准建立完整合规管理体系，且体系已实际连续运行 3 个月以上。\n完成全套内审与管评：正式外审前完成至少一次覆盖全业务流程的合规内部审核和最高管理层的合规管理评审。\n基本合规底线：企业近一年内（或按行业监管要求）未发生重大违法违规事件、重大行政处罚或严重失信行为。"},
+    {id:"s22",name:"【企业认证】云计算北京-国家信息安全漏洞库（CNNVD）一级技术支撑单位证书20251104～20261103.pdf",dims:["人员数量","业绩要求"],applyConditions:"",applyRequire:"CNNVD 技术支撑单位分一级、二级、三级（一级最高），依据公司规模、技术研究能力、贡献程度确定级别及年度贡献指标。年度贡献包括原创漏洞支撑、漏洞预警支撑、其他支撑（验证研判、技术研讨、事件性漏洞报送、数据分析等）。\n1、基本信息：申请材料填写完整、真实准确。\n2、漏洞团队能力：主营业务为信息安全行业，相关安全业务与漏洞分析挖掘密切相关，具备一定安全漏洞研究及应急响应能力；团队人数要求——一级 20 人以上、二级 10 人以上、三级 5 人以上。\n3、技术能力：具备信息安全领域的科研、工程和服务能力。\n4、原创漏洞支撑：一级通用型漏洞不少于 20 个（其中高危及以上不少于 3 个）、二级不少于 15 个（高危及以上不少于 1 个）、三级不少于 3 个。\n5、漏洞预警支撑：一级重要预警不少于 5 份、二级一般及以上不少于 5 份、三级一般及以上不少于 3 份。"},
+    {id:"s23",name:"【ISO体系】云计算北京-智慧出行-ISO9001(GBT19001)质量管理体系认证证书.pdf",dims:[],applyConditions:"",applyRequire:"申请认证条件（组织须具备以下基本条件）：\n（1）具备独立的法人资格或经独立的法人授权的组织；\n（2）按照 ISO9001：2008 标准的要求建立文件化的质量管理体系；\n（3）已按文件化体系运行三个月以上，并在认证审核前进行了至少一次管理评审和内部质量体系审核。"},
+    {id:"s24",name:"【企业认证】云计算北京-ITSS信息技术服务标准云服务（IAAS公有云）（一级）.pdf",dims:["持证年限"],applyConditions:"",applyRequire:"持证年限要求：必须持有 IaaS 云服务（公有云）二级证书满 1 年以上（不支持直接初办，须二级升一级晋升）。\n体系运行时间：已按 ITSS 云服务一级（IaaS 公有云专用指标）要求建立完整的公有云运营与服务体系，且体系连续有效运行 6 个月以上。\n资质与合规红线：具有独立法人地位，财务状况健康；必须持有有效的增值电信业务经营许可证 B11（IDC 业务）或 B25（信息服务业务）等云计算服务相关电信牌照（极其重要）；经营活动中无重大网络安全事故、无重大用户隐私泄露或其它违法违规记录。"},
+    {id:"s25",name:"【企业认证】云计算北京-国家互联网应急中心（CNCERT）网络安全应急服务支撑单位证书（乙级）.pdf",dims:["注册资金","人员数量","业绩要求"],applyConditions:"",applyRequire:"（一）公共条件：1、在境内成立，为独立实体，具有独立法人资格及合法经营资格；2、遵守现行法律法规，无违法犯罪记录，信誉良好，国家企业信用信息公示系统中无不良记录；3、申报单位的子公司或分支机构不得同时提交申报。\n（二）国家级：注册资金 1000 万元以上，人员 300 人以上，至少在全国 10 个省设固定办事机构，网络安全领域从业 5 年以上；安全技术服务人员不少于 50 人，至少 25 人具备相关资质、25 人具有三年以上大型项目经验，近三年完成至少 5 个金额≥100 万元的网络安全服务项目，具备 7*24 应急保障能力。\n（三）省级：注册资金 200 万元以上，人员 50 人以上，至少在 1 个省设固定办事机构，从业 2 年以上；技术服务人员不少于 20 人，至少 10 人具备相关资质、10 人具有两年以上中大型项目经验，近三年完成至少 3 个金额≥30 万元的项目，具备 7*24 应急保障能力。\n（四）反网络诈骗类别：注册资金 1000 万元以上，人员 100 人以上，具备反诈应急服务经验；相关服务人员不少于 20 人（本科以上≥70%，至少 4 人具备相关技术资质），具备 7*24 应急响应能力，近三年至少 1 项反诈产品在业务部门应用并取得实效。\n（五）APT 监测分析类别：注册资金 200 万元以上，人员 20 人以上，APT 监测分析领域 3 年以上从业；技术团队不少于 10 人（本科以上≥60%），具备 7*24 应急响应能力，近三年至少承担 3 项 APT 领域项目、对外披露或报送 6 份 APT 深度分析报告。"},
+    {id:"s26",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO23455区块链和分布式账本技术系统中的智能合约及其交互智能合约认证.pdf",dims:[],applyConditions:"",applyRequire:"1）企业需持有工商行政管理部门颁发的《企业法人营业执照》等有效资质文件；\n2）申请方应按照国际有效标准（ISO 23455）的要求在组织内实施运行至少3个月以上；\n3）至少完成一次内部审核，并进行了有效的管理评审；\n4）企业需要已经申请通过ISO27001信息安全认证并在认证有效期内。"},
+    {id:"s27",name:"【企业能力】云计算北京-软件能力成熟度等级证书（SPCA）-软件能力成熟度模型等级5.pdf",dims:[],applyConditions:"",applyRequire:"不适用"},
+    {id:"s28",name:"【安全服务资质】云计算北京-CCRC信息安全服务资质认证证书信息安全(应急处理一级) 20250618～20280526.pdf",dims:["注册年限","持证年限","财务状况"],applyConditions:"",applyRequire:"行业与持证年限：企业必须从事网络与信息安全应急处理服务 5 年以上；或已取得应急处理二级资质满 1 年以上（一级不支持直接初办，须二级升一级逐级晋升）。\n财务资信：近 3 年经营状况良好，财务数据真实可信，须提供境内登记注册的会计师事务所出具的近 3 年财务审计报告。\n管理体系：已建立完善的应急处理服务管理体系（通常已运行并持有 ISO 27001 信息安全管理体系证书），且体系需有效运行半年以上。"},
+    {id:"s29",name:"【企业认证】云计算北京CCRC信息安全服务资质认证证书信息安全(安全运维一级)20250618～20280516_CCRC-2022-ISV-SM-1743.pdf",dims:["注册年限","持证年限","财务状况"],applyConditions:"",applyRequire:"行业与持证年限：企业必须从事网络与信息安全运维服务 5 年以上；或已取得安全运维二级资质满 1 年以上（一级属引领级，不支持直接初办，须二级升一级逐级晋升）。\n财务资信：近 3 年经营状况良好，财务数据真实可信，须提供境内登记注册的会计师事务所出具的近 3 年财务审计报告。\n管理体系：已建立完善的安全运维服务管理体系（通常已运行并持有 ISO 20000 IT服务管理体系或 ISO 27001 信息安全管理体系证书），且体系需有效运行半年以上。"},
+    {id:"s30",name:"腾讯云计算(北京)有限责任公司-ISO27001信息安全管理体系(UKAS)认证证书.pdf",dims:[],applyConditions:"",applyRequire:"认证条件：\n1、中国企业持有工商行政管理部门颁发的《企业法人营业执照》、《生产许可证》或等效文件；外国企业持有关机构的登记注册证明。\n2、申请方的 IT 服务管理体系已按 ISO/IEC 20000-1:2005 标准的要求建立，并实施运行 3 个月以上。\n3、至少完成一次内部审核，并进行了管理评审。\n4、信息技术服务管理体系运行期间及建立体系前的一年内未受到主管部门行政处罚。"},
+    {id:"s31",name:"【ISO认证】云计算北京-ISO14001：2015环境管理体系认证证书（中英版）.pdf",dims:[],applyConditions:"",applyRequire:"公司申请 ISO14001 认证需满足：\n1、申请日前一年内未受到地方环保机关处罚，拿到环保部门的守法证明；\n2、污染物排放应符合国家或地方污染物排放标准；\n3、申请认证的产品属国家公布可认证的环境标志产品种类名录；\n4、符合国家颁布的环境标志产品标准或技术要求；\n5、能正常批量生产，各项技术指标稳定；\n6、建立环境标志产品保障体系；\n7、应具有产品质量认证证书或产品生产许可证证书，或省级以上标准化行政主管部门认可的检验机构出具的一年内产品质量合格证书；\n8、有效期内的环境监测报告，包括水、声、气等。"},
+    {id:"s32",name:"腾讯云计算（北京）有限责任公司-ITSMS-对外.pdf",dims:[],applyConditions:"",applyRequire:"认证条件：\n1、中国企业持有工商行政管理部门颁发的《企业法人营业执照》、《生产许可证》或等效文件；外国企业持有关机构的登记注册证明。\n2、申请方的 IT 服务管理体系已按 ISO/IEC 20000-1:2005 标准的要求建立，并实施运行 3 个月以上。\n3、至少完成一次内部审核，并进行了管理评审。\n4、信息技术服务管理体系运行期间及建立体系前的一年内未受到主管部门行政处罚。"},
+    {id:"s33",name:"【ISO认证】-腾讯云计算(北京)有限责任公司-ISO 27040管理体系认证证书证书.pdf",dims:[],applyConditions:"",applyRequire:"健全的信息安全管理底座：企业必须已建立符合 ISO/IEC 27001 的信息安全管理体系（ISO 27040 的组织治理、资产管理、访问控制等管理类条款需依托 ISO 27001 框架运转）。\n清晰的存储边界界定：必须明确圈定本次对标的“存储范围”（如某款分布式云存储产品，或整个数据中心的物理存储集群与 SAN/NAS 网络）。\n体系与技术运行时间：针对存储安全制定的安全策略、控制措施、运行日志必须连续有效运行 3 个月以上。\n完整的安全审计：申请认证/鉴证前，必须针对存储环境完成至少一次专项安全内部审核或脆弱性评估。"},
+    {id:"s34",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO27001信息安全管理体系认证（CNAS）证书 副本(1759978569216).pdf",dims:[],applyConditions:"",applyRequire:"认证条件：\n1、中国企业持有工商行政管理部门颁发的《企业法人营业执照》、《生产许可证》或等效文件；外国企业持有关机构的登记注册证明。\n2、申请方的 IT 服务管理体系已按 ISO/IEC 20000-1:2005 标准的要求建立，并实施运行 3 个月以上。\n3、至少完成一次内部审核，并进行了管理评审。\n4、信息技术服务管理体系运行期间及建立体系前的一年内未受到主管部门行政处罚。"},
+    {id:"s35",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO27799健康信息安全管理体系认证证书.pdf",dims:[],applyConditions:"",applyRequire:"1）企业需持有工商行政管理部门颁发的《企业法人营业执照》等有效资质文件；\n2）申请方应按照国际有效标准（ISO 27799）的要求在组织内实施运行至少3个月以上；\n3）至少完成一次内部审核，并进行了有效的管理评审；\n4）企业需要已经申请通过ISO27001信息安全认证并在认证有效期内。"},
+    {id:"s36",name:"【ISO认证】- 腾讯云计算（北京）- ISO 9001 质量管理体系认证证书(2025年10月116日-2028年3月1日）.pdf",dims:[],applyConditions:"",applyRequire:"申请认证条件（组织须具备以下基本条件）：\n（1）具备独立的法人资格或经独立的法人授权的组织；\n（2）按照 ISO9001：2008 标准的要求建立文件化的质量管理体系；\n（3）已按文件化体系运行三个月以上，并在认证审核前进行了至少一次管理评审和内部质量体系审核。"},
+    {id:"s37",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO27036供应商信息安全管理认证证书.pdf",dims:[],applyConditions:"",applyRequire:"1）企业需持有工商行政管理部门颁发的《企业法人营业执照》等有效资质文件；\n2）申请方应按照国际有效标准（ISO 27036）的要求在组织内实施运行至少3个月以上；\n3）至少完成一次内部审核，并进行了有效的管理评审；\n4）企业需要已经申请通过ISO27001信息安全认证并在认证有效期内。"},
+    {id:"s38",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-CSA STAR国际云安全认证证书.pdf",dims:[],applyConditions:"",applyRequire:"本项目面向已经通过或正在接受 ISO/IEC 27001 认证的任何提供云服务的公司。ISO/IEC 27001 认证范围不得小于 STAR 云安全评估范围。"},
+    {id:"s39",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO27701隐私信息管理体系认证（UKAS）证书.pdf",dims:[],applyConditions:"",applyRequire:"1、具备独立的法人资格或经独立的法人授权的组织；\n2、组织处于正常运营状况。"},
+    {id:"s40",name:"ISO体系】-腾讯云计算(北京)有限责任公司-ISO27018公有云个人身份信息保护认证.pdf",dims:[],applyConditions:"",applyRequire:"1、申请认证的组织应建立符合 ISO27018 公有云隐私安全 PII 保护体系标准要求的文件化信息；\n2、在申请认证之前应完成内部审核和管理评审，并保证体系有效、充分运行三个月以上；\n3、组织应向认证机构提供业务连续性管理体系运行的充分信息，对于多现场应说明各现场的认证范围、地址及人员分布等情况，认证机构将以抽样的方式对多现场进行审核。"},
+    {id:"s41",name:"【企业能力】云计算北京-云产品部分软件能力成熟度级别5（CMMI5级）Development V3.0（五级）.pdf",dims:["注册年限","人员数量","财务状况","业绩要求"],applyConditions:"",applyRequire:"1、成立2年以上；\n2、有ISO9000且覆盖人数60人以上；\n3、有3个软件测试报告；\n4、近三年收入大于或等于5000万；\n5、有4个中级项目经理和1个高级项目经理。"},
+    {id:"s42",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO22301业务连续性管理体系认证（UKAS）.pdf",dims:[],applyConditions:"",applyRequire:"认证的必备条件：\n（1）“业务连续性管理体系”运行三个月；\n（2）已充分识别了风险并评估了对业务的影响程度；\n（3）已制定完备的业务连续性计划并有效实施。"},
+    {id:"s43",name:"【ISO认证】- 腾讯云计算（北京） - ISO 20000（智慧出行） 副本(1773044335533).pdf",dims:[],applyConditions:"",applyRequire:"认证条件：\n1、中国企业持有工商行政管理部门颁发的《企业法人营业执照》、《生产许可证》或等效文件；外国企业持有关机构的登记注册证明。\n2、申请方的 IT 服务管理体系已按 ISO/IEC 20000-1:2005 标准的要求建立，并实施运行 3 个月以上。\n3、至少完成一次内部审核，并进行了管理评审。\n4、信息技术服务管理体系运行期间及建立体系前的一年内未受到主管部门行政处罚。"},
+    {id:"s44",name:"【企业认证】云计算北京-高新技术企业证书.pdf",dims:["注册年限","知识产权","人员数量","财务状况"],applyConditions:"",applyRequire:"认定为高新技术企业须同时满足：\n（一）企业申请认定时须注册成立一年以上；\n（二）企业通过自主研发、受让、受赠、并购等方式，获得对其主要产品（服务）在技术上发挥核心支持作用的知识产权的所有权；\n（三）对主要产品（服务）发挥核心支持作用的技术属于《国家重点支持的高新技术领域》规定的范围；\n（四）从事研发和相关技术创新活动的科技人员占当年职工总数的比例不低于10%；\n（五）近三个会计年度的研究开发费用总额占同期销售收入总额比例：最近一年销售收入≤5000万元的不低于5%，5000万元至2亿元的不低于4%，2亿元以上的不低于3%；其中境内研究开发费用占全部研究开发费用的比例不低于60%；\n（六）近一年高新技术产品（服务）收入占企业同期总收入的比例不低于60%；\n（七）企业创新能力评价应达到相应要求；\n（八）申请认定前一年内未发生重大安全、重大质量事故或严重环境违法行为。"},
+    {id:"s45",name:"【ISO认证】云计算北京-ISO14001（中英文）.pdf",dims:[],applyConditions:"",applyRequire:"公司申请 ISO14001 认证需满足：\n1、申请日前一年内未受到地方环保机关处罚，拿到环保部门的守法证明；\n2、污染物排放应符合国家或地方污染物排放标准；\n3、申请认证的产品属国家公布可认证的环境标志产品种类名录；\n4、符合国家颁布的环境标志产品标准或技术要求；\n5、能正常批量生产，各项技术指标稳定；\n6、建立环境标志产品保障体系；\n7、应具有产品质量认证证书或产品生产许可证证书，或省级以上标准化行政主管部门认可的检验机构出具的一年内产品质量合格证书；\n8、有效期内的环境监测报告，包括水、声、气等。"},
+    {id:"s46",name:"【ISO认证】云计算北京-ISO42001人工智能管理体系认证证书.pdf",dims:[],applyConditions:"",applyRequire:"合法的法人资格：申请单位必须持有有效的营业执照。\n体系运行时间：按 ISO 42001 标准建立完整的人工智能管理体系，且体系已实际连续有效运行 3 个月以上。\n完成全套内审与管评：正式外审前完成至少一次覆盖所有 AI 用例的内部审核和由最高管理层主持的管理评审。\n基础安全合规底线：企业通常需具备良好的网络安全、数据隐私基础。"},
+    {id:"s47",name:"【企业认证】云计算北京-ITSS信息技术服务标准运行维护（二级）.pdf",dims:["持证年限"],applyConditions:"",applyRequire:"持证年限要求：必须持有 ITSS 运行维护三级证书满 1 年以上（运维二级不支持直接初办，须三级升二级晋升）。\n体系运行时间：已按 ITSS 运维二级指标体系要求建立完整的运维服务能力体系，且体系连续有效运行 6 个月以上。\n企业基本合规：具有独立法人地位，无重大违法违规记录，财务状况健康。"},
+    {id:"s48",name:"【企业认证】云计算北京CCRC信息安全服务资质认证证书信息安全(安全集成一级)20250618～20280617_CCRC-2025-ISV-SI-5109.pdf",dims:["注册年限","持证年限","财务状况"],applyConditions:"",applyRequire:"行业与持证年限：企业必须从事信息系统安全集成服务 5 年以上；或已取得安全集成二级资质满 1 年以上。\n财务资信：近 3 年经营状况良好，财务数据真实可信，须提供境内登记注册的会计师事务所出具的近 3 年财务审计报告。\n体系建设：已按 CCRC 一级评价标准建立完善的安全集成服务管理体系（通常已运行并持有 ISO 27001 或 ISO 20000 证书），且体系需有效运行半年以上。"},
+    {id:"s49",name:"【安全认证】云计算服务安全评估-云平台资质认证-腾讯云广州政务云平台.docx",dims:["特定认证指向"],applyConditions:"政府采购口径下作为政务云平台准入评估",applyRequire:"云计算服务安全评估重点评估以下内容：\n（一）云平台管理运营者（云服务商）的征信、经营状况等基本情况；\n（二）云服务商人员背景及稳定性，特别是能够访问客户数据、收集相关元数据的人员；\n（三）云平台技术、产品和服务供应链安全情况；\n（四）云服务商安全管理能力及云平台安全防护情况；\n（五）客户迁移数据的可行性和便捷性；\n（六）云服务商的业务连续性；\n（七）其他可能影响云服务安全的因素。"},
+    {id:"s50",name:"【企业认证】云计算北京-信息安全服务资质证书（风险评估一级）（基本执行级）（A类） 20240719～20270718.pdf",dims:["人员数量","业绩要求"],applyConditions:"",applyRequire:"1.基本资格要求：申请该资质的组织必须是一个独立的实体，具有工商行政管理部门颁发的营业执照，并遵守国家现行法律法规。\n2.基本能力要求：组织与管理要求，技术能力要求，人员构成与素质要求（必须有4名以上(含4名)专职的注册信息安全专业人员(CISP)。），设备、设施与环境要求，规模与资产要求，业绩要求（近3年内没有出现验收未通过的情况。）\n详细申请条件见：https://view.officeapps.live.com/op/view.aspx?src=http%3A%2F%2Fwww.itsec.gov.cn%2Ffwzz%2Ffsqsxz%2F201707%2FP020210706120392357929.doc&wdOrigin=BROWSELINK"},
+    {id:"s51",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO27001信息安全管理体系认证(智慧出行)证书-CC6.pdf",dims:[],applyConditions:"",applyRequire:"认证条件：\n1、中国企业持有工商行政管理部门颁发的《企业法人营业执照》、《生产许可证》或等效文件；外国企业持有关机构的登记注册证明。\n2、申请方的 IT 服务管理体系已按 ISO/IEC 20000-1:2005 标准的要求建立，并实施运行 3 个月以上。\n3、至少完成一次内部审核，并进行了管理评审。\n4、信息技术服务管理体系运行期间及建立体系前的一年内未受到主管部门行政处罚。"},
+    {id:"s52",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-BS10012个人信息管理体系认证证书.pdf",dims:[],applyConditions:"",applyRequire:"项目通用。BS10012 适用于客户注重隐私保护的投标场景之下。"},
+    {id:"s53",name:"【安全服务资质】云计算北京-CCRC信息安全服务资质认证证书信息安全(风险评估一级) 20250618～20280526.pdf",dims:["注册年限","持证年限","财务状况"],applyConditions:"",applyRequire:"持证与行业年限：企业必须从事信息安全风险评估服务 5 年以上；或已取得该类别二级资质满 1 年以上。\n财务资信：近 3 年经营状况良好，财务数据真实可信，须提供境内登记注册的会计师事务所出具的近 3 年财务审计报告。\n管理体系：已按 CCRC 一级评价标准建立完善的信息安全服务管理体系（通常建议已运行并持有 ISO 27001 证书），且体系需有效运行半年以上。"},
+    {id:"s54",name:"【ISO体系】-腾讯云计算(北京)有限责任公司-ISO29151个人身份信息保护认证.pdf",dims:[],applyConditions:"",applyRequire:"合法的法人资格：申请单位必须持有有效的营业执照。\n管理体系底座（最重要）：组织必须已建立 ISO/IEC 27001 信息安全管理体系框架，或将其与 ISO 29151 个人身份信息保护体系一体化整合构建（ISO 29151 基于 ISO 27002 扩展，无法脱离 ISMS 独立运行）。\n体系有效运行时间：融入 ISO 29151 隐私控制要求的管理体系，必须在企业内部实际连续有效运行至少 3 个月以上。\n完成全套内审与管评：正式外审前完成至少一次包含个人身份信息保护专项的内部审核和管理评审。\n法律合规基本底线：企业在个人信息处理活动中，近一年内未发生重大数据泄露事故，未受到网信办、工信部等监管部门的重大行政处罚。"},
+  ],
+  rival:[
+    {id:"r1",name:"阿里云",tier:"一级"},
+    {id:"r2",name:"华为云",tier:"一级"},
+    {id:"r3",name:"天翼云",tier:"二级"},
+  ],
+  rivalQual:[
+    {id:"rq1",rivalName:"阿里云",qualName:"ISO/IEC 27001",category:"公司资质",level:"有效",source:"公开信息"},
+    {id:"rq2",rivalName:"阿里云",qualName:"可信云服务认证",category:"公司资质",level:"金牌",source:"公开信息"},
+    {id:"rq3",rivalName:"华为云",qualName:"ITSS",category:"公司资质",level:"有效",source:"公开信息"},
+    {id:"rq4",rivalName:"天翼云",qualName:"CMMI 5 级",category:"公司资质",level:"5 级",source:"公开信息"},
+  ],
+  salesTree:[
+    {id:"st1",code:"CLOUD",parentCode:"-",name:"云计算/IaaS",level:1},
+    {id:"st2",code:"DB",parentCode:"-",name:"数据库",level:1},
+    {id:"st3",code:"SEC",parentCode:"-",name:"安全产品",level:1},
+    {id:"st4",code:"AV",parentCode:"-",name:"音视频",level:1},
+    {id:"st5",code:"DB-TDSQL",parentCode:"DB",name:"TDSQL 分布式数据库",level:2},
+  ],
+  entity:[
+    {id:"e1",name:"腾讯云计算（北京）有限责任公司"},
+    {id:"e2",name:"深圳市腾讯计算机系统有限公司"},
+  ],
+  industryMap:[],  // 数据由 _migIndustryMapV2 迁移注入（来源：行业友商.xlsx）
+};
+
+/* ===================== 实体配置（驱动表格与表单） ===================== */
+const SELECT=()=>({});
+const ENTITIES={
+  qualification:{
+    label:"腾讯云资质库", icon:"🎖️", group:"核心业务", readonly:false,
+    desc:"腾讯云全部资质主数据，支撑满足度评估与快捷查询。可增删改查、CSV 导入导出。",
+    table:"qualification",
+    cols:[
+      {key:"name",label:"资质名称",w:"22%"},
+      {key:"category",label:"类别",w:"8%"},
+      {key:"subCategory",label:"资质分类",type:"subcat",w:"10%"},
+      {key:"scopes",label:"供货范围",type:"tags"},
+      {key:"level",label:"等级",w:"7%"},
+      {key:"sensitive",label:"敏感",type:"sensitive",w:"7%"},
+      {key:"validTo",label:"有效状态",type:"validmonths",w:"11%"},
+    ],
+    fields:[
+      {key:"name",label:"资质名称",type:"text",required:true,full:true},
+      {key:"aliases",label:"别名/同义词（逗号分隔）",type:"tags",full:true,hint:"用于匹配归一，如 ISO27001,27001"},
+      {key:"category",label:"类别",type:"select",options:["公司资质","业绩证明","产品资质","员工资质","软著专利"]},
+      {key:"subCategory",label:"资质分类",type:"select",options:["","产品能力类","产品评测类","可信认证类","产品认证","兼容认证"]},
+      {key:"level",label:"等级",type:"text"},
+      {key:"scopes",label:"供货范围（可多选）",type:"multiselect",options:SCOPES,full:true},
+      {key:"validFrom",label:"有效期起",type:"date"},
+      {key:"validTo",label:"有效期至",type:"text",hint:"日期(2027-03-01) 或填「长期」；列表按是否>6个月显示有效状态"},
+      {key:"entity",label:"投标主体",type:"refselect",ref:"entity",refKey:"name"},
+      {key:"proofUrl",label:"证明文件链接",type:"text"},
+      {key:"sensitive",label:"是否政府敏感资质",type:"bool"},
+      {key:"sensitiveDim",label:"敏感维度",type:"dimselect",full:true,hint:"选项来源于「政府敏感资质清单」的敏感维度，请先在该清单中维护"},
+      {key:"status",label:"状态",type:"select",options:["生效","停用"]},
+    ],
+  },
+  sensitive:{
+    label:"政府敏感资质清单", icon:"⚠️", group:"核心业务", readonly:false,
+    desc:"合规过滤的硬性闸门名单，命中后按客户性质×资金来源分档处理。",
+    table:"sensitive",
+    cols:[{key:"name",label:"资质/条款名称",w:"28%"},{key:"dims",label:"敏感维度",type:"tags"},{key:"applyRequire",label:"申请条件",type:"clip",w:"40%"}],
+    fields:[
+      {key:"name",label:"资质/条款名称",type:"text",required:true,full:true},
+      {key:"dims",label:"敏感维度（逗号分隔）",type:"tags",full:true,hint:"注册年限/注册资金/财务状况/人员数量/知识产权"},
+      {key:"applyRequire",label:"申请条件",type:"textarea",full:true,hint:"申请/获得该资质需满足的条件（如：注册资本、成立年限、所需材料等）"},
+    ],
+  },
+  rival:{
+    label:"友商主数据", icon:"🏢", group:"友商对比", readonly:false,
+    desc:"对标友商列表及分级，用于场景二商务对比。点击友商名称可查看其资质清单。",
+    table:"rival",
+    cols:[{key:"name",label:"友商名称",w:"50%",type:"rivaldrill"},{key:"tier",label:"分级",type:"tier"}],
+    fields:[
+      {key:"name",label:"友商名称",type:"text",required:true},
+      {key:"tier",label:"分级",type:"select",options:["一级","二级","三级"]},
+    ],
+  },
+  rivalQual:{
+    label:"友商资质", icon:"📋", group:"友商对比", readonly:false, hidden:true,
+    desc:"友商逐项资质清单，字段对齐腾讯云资质库口径。",
+    table:"rivalQual",
+    cols:[{key:"qualName",label:"资质名称",w:"36%"},{key:"category",label:"类别",type:"subcat",w:"14%"},{key:"level",label:"等级"},{key:"source",label:"来源"}],
+    fields:[
+      {key:"rivalName",label:"友商",type:"refselect",ref:"rival",refKey:"name",required:true},
+      {key:"qualName",label:"资质名称",type:"text",required:true,full:true},
+      {key:"category",label:"类别",type:"select",options:["公司资质","业绩证明","产品资质","员工资质","软著专利"]},
+      {key:"level",label:"等级",type:"text"},
+      {key:"source",label:"数据来源",type:"text"},
+    ],
+  },
+  salesTree:{
+    label:"供货范围/销售树", icon:"🌳", group:"基础配置", readonly:false,
+    desc:"销售树子类体系，资质按此挂接供货范围。",
+    table:"salesTree",
+    cols:[{key:"code",label:"编码"},{key:"parentCode",label:"父级"},{key:"name",label:"名称",w:"40%"},{key:"level",label:"层级"}],
+    fields:[
+      {key:"code",label:"编码",type:"text",required:true},
+      {key:"parentCode",label:"父级编码",type:"text",hint:"顶层填 -"},
+      {key:"name",label:"名称",type:"text",required:true,full:true},
+      {key:"level",label:"层级",type:"number"},
+    ],
+  },
+  entity:{
+    label:"投标主体", icon:"🧾", group:"基础配置", readonly:false,
+    desc:"腾讯投标主体列表，资质归属其下。",
+    table:"entity",
+    cols:[{key:"name",label:"主体名称"}],
+    fields:[{key:"name",label:"主体名称",type:"text",required:true,full:true}],
+  },
+  industryMap:{
+    label:"行业—友商映射", icon:"🗺️", group:"友商对比", readonly:false,
+    desc:"按客户行业（二级行业粒度）推荐对标友商及优先级，数据来源：行业友商清单。",
+    table:"industryMap",
+    cols:[{key:"l1",label:"一级行业",filter:true},{key:"industry",label:"二级行业",filter:true},{key:"rivalName",label:"友商",filter:true},{key:"priority",label:"优先级"}],
+    fields:[
+      {key:"l1",label:"一级行业",type:"text"},
+      {key:"industry",label:"二级行业",type:"text",required:true},
+      {key:"rivalName",label:"友商",type:"refselect",ref:"rival",refKey:"name",required:true},
+      {key:"priority",label:"优先级",type:"number"},
+    ],
+  },
+};
+const NAV_GROUPS=["核心业务","友商对比","基础配置"];
+
+/* ===================== 数据层（localStorage） ===================== */
+const DBKEY="bidguide_admin_db_v1";
+let DB=load();
+function load(){
+  let db=null;
+  try{const raw=localStorage.getItem(DBKEY);if(raw)db=JSON.parse(raw);}catch(e){}
+  if(!db||typeof db!=="object"){
+    db=JSON.parse(JSON.stringify(SEED));
+  }else{
+    // 增量合并新增的种子数据：按 id 补齐缺失项，保留用户已有改动
+    for(const tbl in SEED){
+      if(!Array.isArray(db[tbl])){db[tbl]=JSON.parse(JSON.stringify(SEED[tbl]||[]));continue;}
+      const ids=new Set(db[tbl].map(r=>r.id));
+      SEED[tbl].forEach(s=>{if(!ids.has(s.id))db[tbl].push(JSON.parse(JSON.stringify(s)));});
+    }
+  }
+  // 一次性迁移：仅将原有 q1~q19 资质归类到「产品资质」（新增的公司资质 qc* 不受影响；仅执行一次，用户手动改动不会被覆盖）
+  if(!db._migProdCat){
+    const _legacyProd=new Set(["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16","q17","q18","q19"]);
+    (db.qualification||[]).forEach(q=>{if(_legacyProd.has(q.id))q.category="产品资质";});
+    db._migProdCat=true;
+  }
+  // 一次性迁移：导入友商主数据（带分级），按名称去重，保留已有条目与手动改动
+  if(!db._migRivalImport){
+    const _rivalSeed=[
+      ["一级","阿里云计算有限公司"],["一级","华为云计算技术有限公司"],["一级","华为软件技术有限公司"],
+      ["一级","华为技术有限公司"],["一级","北京百度网讯科技有限公司"],["一级","百度在线网络技术（北京）有限公司"],
+      ["二级","中电信数智科技有限公司"],["二级","中国电信股份有限公司云计算分公司"],["二级","天翼云科技有限公司"],
+      ["二级","中移系统集成有限公司"],["二级","中移动信息技术有限公司"],["二级","中国移动通信集团有限公司"],
+      ["二级","中国移动通信集团广东有限公司"],["二级","联通数字科技有限公司"],["二级","浪潮软件股份有限公司"],
+      ["二级","浪潮软件集团有限公司"],["二级","浪潮通用软件有限公司"],["二级","浪潮软件科技有限公司"],
+      ["二级","浪潮云信息技术股份公司"],["二级","太极计算机股份有限公司"],["二级","北京市太极华青信息系统有限公司"],
+      ["二级","平安科技（深圳）有限公司"],["二级","平安国际智慧城市科技股份有限公司"],["二级","平安医疗健康管理股份有限公司"],
+      ["二级","科大讯飞股份有限公司"],["二级","讯飞智元信息科技有限公司"],["二级","奇安信科技集团股份有限公司"],
+      ["二级","奇安信网神信息技术（北京）股份有限公司"],["二级","北京奇虎科技有限公司"],["二级","网宿科技股份有限公司"],
+      ["二级","深信服科技股份有限公司"],["二级","绿盟科技集团股份有限公司"],["二级","北京天融信网络安全技术有限公司"],
+      ["二级","北京启明星辰信息安全技术有限公司"],["二级","北京金山云网络技术有限公司"],["二级","京东云计算有限公司"],
+      ["二级","京东科技信息技术有限公司"],["二级","网易（杭州）网络有限公司"],["二级","杭州网易数之帆科技有限公司"],
+      ["二级","北京火山引擎科技有限公司"],["二级","北京抖音信息服务有限公司"],["二级","优刻得科技股份有限公司"],
+      ["二级","北京旷视科技有限公司"],["二级","中电科网络安全科技股份有限公司"],["二级","新华三技术有限公司"],
+      ["二级","钉钉（中国）信息技术有限公司"],
+      ["三级","中国电信集团有限公司"],["三级","亚马逊通技术服务（北京）有限公司"],["三级","网易传媒科技（北京）有限公司"],
+      ["三级","北京神州绿盟科技有限公司"],["三级","七牛智能科技有限公司"],["三级","贵州白山云科技股份有限公司"],
+      ["三级","杭州安恒信息技术股份有限公司"],["三级","北京数美时代科技有限公司"],["三级","北京字节跳动科技有限公司"],
+      ["三级","蓝汛通信技术有限责任公司"],["三级","高德软件有限公司"],["三级","星环信息科技（上海）股份有限公司"]
+    ];
+    if(!Array.isArray(db.rival)) db.rival=[];
+    const _rNames=new Set(db.rival.map(r=>r.name));
+    let _i=1;
+    _rivalSeed.forEach(([tier,name])=>{
+      if(_rNames.has(name)) return;
+      db.rival.push({id:"rv_"+(_i++),name,tier});
+      _rNames.add(name);
+    });
+    db._migRivalImport=true;
+  }
+  // 一次性迁移：为华为系 4 家友商 mock 资质数据（每分类 5 条），按 id 去重、不覆盖手动改动
+  if(!db._migHuaweiMock){
+    const _hwTargets=["华为云","华为云计算技术有限公司","华为软件技术有限公司","华为技术有限公司"];
+    const _qualTpl={
+      "公司资质":[
+        ["ISO/IEC 27001 信息安全管理体系认证","有效","公开信息"],
+        ["ISO 9001 质量管理体系认证","有效","官网披露"],
+        ["可信云服务认证","金牌","公开信息"],
+        ["ITSS 信息技术服务运行维护能力","一级","公开信息"],
+        ["CMMI 软件能力成熟度认证","5 级","官网披露"],
+      ],
+      "业绩证明":[
+        ["金融行业云计算平台项目案例","1.2 亿元","招投标公示"],
+        ["省级政务云大型建设项目","8000 万元","招投标公示"],
+        ["运营商云资源池建设项目","6500 万元","公开信息"],
+        ["智慧城市一体化建设项目","1.5 亿元","招投标公示"],
+        ["大数据分析平台建设项目","4200 万元","公开信息"],
+      ],
+      "产品资质":[
+        ["国产X86服务器节能产品认证","有效","公开信息"],
+        ["云操作系统软件能力测评报告","通过","公开信息"],
+        ["网络设备入网许可证","有效","官网披露"],
+        ["分布式存储产品兼容性认证","有效","公开信息"],
+        ["安全产品销售许可证","有效","公开信息"],
+      ],
+      "员工资质":[
+        ["PMP 项目管理专业人士认证","32 人","内部统计"],
+        ["信息系统项目管理师（高级）","18 人","内部统计"],
+        ["CISP 注册信息安全专业人员","25 人","内部统计"],
+        ["HCIE 网络专家认证","40 人","内部统计"],
+        ["注册电气工程师","6 人","内部统计"],
+      ],
+      "软著专利":[
+        ["云管理平台软件著作权","已登记","公开信息"],
+        ["分布式存储系统软件著作权","已登记","公开信息"],
+        ["AI 推理加速引擎发明专利","已授权","专利公告"],
+        ["容器编排调度系统软件著作权","已登记","公开信息"],
+        ["数据加密传输方法发明专利","已授权","专利公告"],
+      ],
+    };
+    if(!Array.isArray(db.rivalQual)) db.rivalQual=[];
+    const _rqIds=new Set(db.rivalQual.map(r=>r.id));
+    let _k=1;
+    _hwTargets.forEach((rivalName,ti)=>{
+      Object.entries(_qualTpl).forEach(([cat,arr])=>{
+        arr.forEach(([qualName,level,source])=>{
+          const id="rqhw"+ti+"_"+(_k++);
+          if(_rqIds.has(id)) return;
+          db.rivalQual.push({id,rivalName,qualName,category:cat,level,source});
+          _rqIds.add(id);
+        });
+      });
+    });
+    db._migHuaweiMock=true;
+  }
+  // 一次性迁移：用「行业友商.xlsx」全量覆盖行业—友商映射（二级行业粒度，含一级行业与优先级）
+  if(!db._migIndustryMapV2){
+    const _IMSEED=[
+      ["金融","保险",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","深信服科技股份有限公司","京东云计算有限公司","网易传媒科技（北京）有限公司","北京神州绿盟科技有限公司","北京天融信网络安全技术有限公司","北京奇虎科技有限公司","星环信息科技（上海）股份有限公司","北京简单一点科技有限公司","北京旷视科技有限公司"]],
+      ["金融","泛金融",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","奇安信网神信息技术（北京）股份有限公司","深信服科技股份有限公司","网易传媒科技（北京）有限公司","北京神州绿盟科技有限公司","北京金山云网络技术有限公司","北京天融信网络安全技术有限公司","平安国际智慧城市科技股份有限公司","平安科技（深圳）有限公司","北京字节跳动科技有限公司","星环信息科技（上海）股份有限公司","杭州尚尚签网络科技有限公司","同盾科技有限公司","长亭科技有限公司","中电金信软件有限公司","北京平凯星辰科技发展有限公司","深圳壹账通智能科技有限公司","杭州天谷信息科技有限公司","北京数字认证股份有限公司","杭州邦盛科技股份有限公司","杭州默安科技有限公司","中科软科技股份有限公司","深圳市长亮科技股份有限公司"]],
+      ["金融","国有大行",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","网宿科技股份有限公司","京东云计算有限公司","北京金山云网络技术有限公司","北京天融信网络安全技术有限公司","北京奇虎科技有限公司","平安国际智慧城市科技股份有限公司","平安科技（深圳）有限公司","北京云测信息技术有限公司","北京小冰科技有限公司","浙江同花顺网络信息股份有限公司"]],
+      ["金融","商业银行",["阿里云计算有限公司","华为技术有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","网宿科技股份有限公司","深信服科技股份有限公司","京东云计算有限公司","北京神州绿盟科技有限公司","北京奇虎科技有限公司","北京金山云网络技术有限公司","平安国际智慧城市科技股份有限公司","平安科技（深圳）有限公司","贵州白山云科技股份有限公司","北京火山引擎科技有限公司","北京字节跳动科技有限公司","高德软件有限公司","江苏博云科技股份有限公司","中电金信软件有限公司","北京简单一点科技有限公司","同盾科技有限公司","上海大智慧股份有限公司","深圳硅基智能科技有限公司","北京海致科技集团有限公司","上海合合信息科技股份有限公司","武汉达梦数据库股份有限公司","天津南大通用数据技术股份有限公司","开源中国技术有限公司","北京万里开源软件有限公司","商汤集团股份有限公司","四川长虹佳华信息产品有限责任公司"]],
+      ["金融","证券",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","网宿科技股份有限公司","京东云计算有限公司","网易传媒科技（北京）有限公司","北京神州绿盟科技有限公司","北京奇虎科技有限公司","北京天融信网络安全技术有限公司","卫士通信息产业股份有限公司","优刻得科技股份有限公司","北京火山引擎科技有限公司","杭州安恒信息技术股份有限公司","北京字节跳动科技有限公司","星环信息科技（上海）股份有限公司","神策网络科技（北京）有限公司","北京飞书科技有限公司","江苏博云科技股份有限公司","钉钉（中国）信息技术有限公司","蓝信移动(北京)科技有限公司","深圳兔展智能科技有限公司","深圳腾银信息咨询有限责任公司","广东蘑菇物联科技有限公司","广东道一信息技术股份有限公司","上海绩牛信息科技有限公司","北京平凯星辰科技发展有限公司","中兴通讯股份有限公司","北京安赛创想科技有限公司","商汤集团股份有限公司","北京中科闻歌科技股份有限公司","北京金山办公软件股份有限公司","北京先进数通信息技术股份公司","上海精鲲计算机科技有限公司","上海雾帜智能科技有限公司"]],
+      ["传媒","传媒",["阿里云计算有限公司","华为技术有限公司","亚马逊通技术服务（北京）有限公司","科大讯飞股份有限公司","联通数字科技有限公司","网宿科技股份有限公司","网易传媒科技（北京）有限公司","北京金山云网络技术有限公司","七牛智能科技有限公司","优刻得科技股份有限公司","北京云测信息技术有限公司"]],
+      ["交通","交通云",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","科大讯飞股份有限公司","联通数字科技有限公司","网宿科技股份有限公司","深信服科技股份有限公司","北京神州绿盟科技有限公司","新华三技术有限公司","高德软件有限公司","北京飞书科技有限公司","钉钉（中国）信息技术有限公司","中国交通信息科技集团有限公司","广州广电运通金融电子股份有限公司","菜鸟网络科技有限公司"]],
+      ["出行","汽车",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","科大讯飞股份有限公司","联通数字科技有限公司","京东云计算有限公司","网易传媒科技（北京）有限公司","北京飞书科技有限公司","神策网络科技（北京）有限公司","北京旷视科技有限公司","北京四维图新科技股份有限公司","万物镜像（北京）计算机系统有限公司","高德软件有限公司","华为云计算技术有限公司","深圳市瑞云科技股份有限公司","浙江大搜车融资租赁有限公司","广东行致互联科技有限公司","重庆东信创智汽车科技有限公司","北京市商汤科技开发有限公司","深圳法大大网络科技有限公司","普华永道咨询（深圳）有限公司上海分公司","北京智谱华章科技有限公司","北京优特捷信息技术有限公司","苏州瑞云信息技术有限公司","上海观测未来信息技术有限公司","北京智游网安科技有限公司"]],
+      ["教育","基础及高等教育",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","科大讯飞股份有限公司","联通数字科技有限公司","网易传媒科技（北京）有限公司","新华三技术有限公司"]],
+      ["教育","教育企业",["阿里云计算有限公司","华为技术有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","网宿科技股份有限公司","深信服科技股份有限公司","京东云计算有限公司","网易传媒科技（北京）有限公司","北京神州绿盟科技有限公司","北京奇虎科技有限公司","北京天融信网络安全技术有限公司","平安国际智慧城市科技股份有限公司","平安科技（深圳）有限公司","新华三技术有限公司","卫士通信息产业股份有限公司","七牛智能科技有限公司","贵州白山云科技股份有限公司","优刻得科技股份有限公司","北京数美时代科技有限公司","蓝汛通信技术有限责任公司","北京旷视科技有限公司"]],
+      ["政法","政法",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","奇安信网神信息技术（北京）股份有限公司","联通数字科技有限公司","中国移动通信集团广东有限公司","北京奇虎科技有限公司","蓝汛通信技术有限责任公司","蓝信移动(北京)科技有限公司"]],
+      ["政务","政务",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","北京奇虎科技有限公司"]],
+      ["泛互","电商",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","京东云计算有限公司"]],
+      ["泛互","技术服务",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","北京火山引擎科技有限公司"]],
+      ["泛互","游戏",["阿里云计算有限公司","亚马逊通技术服务（北京）有限公司","网易传媒科技（北京）有限公司","北京火山引擎科技有限公司","北京数美时代科技有限公司"]],
+      ["泛互","社交娱乐",["阿里云计算有限公司","华为技术有限公司","网宿科技股份有限公司","七牛智能科技有限公司"]],
+      ["泛互","生活服务",["阿里云计算有限公司","华为技术有限公司","北京金山云网络技术有限公司","北京数美时代科技有限公司"]],
+      ["泛互","通用SaaS",["阿里云计算有限公司","北京百度网讯科技有限公司","中国电信集团有限公司","亚马逊通技术服务（北京）有限公司","中国电信股份有限公司云计算分公司"]],
+      ["医疗","医疗",["阿里云计算有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","网宿科技股份有限公司","深信服科技股份有限公司","京东云计算有限公司","网易传媒科技（北京）有限公司","北京神州绿盟科技有限公司","北京金山云网络技术有限公司","北京天融信网络安全技术有限公司","平安国际智慧城市科技股份有限公司","平安科技（深圳）有限公司","新华三技术有限公司","卫士通信息产业股份有限公司","七牛智能科技有限公司","贵州白山云科技股份有限公司","优刻得科技股份有限公司","北京数美时代科技有限公司","蓝汛通信技术有限责任公司","北京云测信息技术有限公司","深圳达实智能股份有限公司","杭州尚尚签网络科技有限公司","深圳市天威诚信科技有限公司","北京旷视科技有限公司"]],
+      ["工业","工业云",["阿里云计算有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","深信服科技股份有限公司","京东云计算有限公司","北京金山云网络技术有限公司","北京天融信网络安全技术有限公司","平安国际智慧城市科技股份有限公司","平安科技（深圳）有限公司","新华三技术有限公司","卫士通信息产业股份有限公司","优刻得科技股份有限公司","北京火山引擎科技有限公司","北京字节跳动科技有限公司","杭州安恒信息技术股份有限公司","北京飞书科技有限公司","钉钉（中国）信息技术有限公司","亚信科技（中国）有限公司","蓝信移动(北京)科技有限公司","云锦汇智（上海）智能科技有限公司","深圳市今天国际物流技术股份有限公司","国信证券股份有限公司","上海达观数据有限公司","天津南大通用数据技术股份有限公司"]],
+      ["建筑与不动产","建筑与不动产",["阿里云计算有限公司","华为技术有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","网宿科技股份有限公司","深信服科技股份有限公司","京东云计算有限公司","网易传媒科技（北京）有限公司","北京神州绿盟科技有限公司","北京奇虎科技有限公司","北京天融信网络安全技术有限公司","平安国际智慧城市科技股份有限公司","平安科技（深圳）有限公司","新华三技术有限公司","卫士通信息产业股份有限公司","七牛智能科技有限公司","贵州白山云科技股份有限公司","优刻得科技股份有限公司","北京数美时代科技有限公司","蓝汛通信技术有限责任公司","北京旷视科技有限公司"]],
+      ["农旅体","农林牧渔",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","科大讯飞股份有限公司","联通数字科技有限公司","中国移动通信集团广东有限公司","蓝信移动(北京)科技有限公司"]],
+      ["农旅体","文旅",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","科大讯飞股份有限公司","联通数字科技有限公司","北京奇虎科技有限公司"]],
+      ["能源资源","能源",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","科大讯飞股份有限公司","京东云计算有限公司","网易传媒科技（北京）有限公司"]],
+      ["能源资源","资源",["阿里云计算有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","网宿科技股份有限公司","深信服科技股份有限公司","京东云计算有限公司","网易传媒科技（北京）有限公司","北京神州绿盟科技有限公司","北京天融信网络安全技术有限公司","北京金山云网络技术有限公司","平安国际智慧城市科技股份有限公司","平安科技（深圳）有限公司","新华三技术有限公司","卫士通信息产业股份有限公司","七牛智能科技有限公司","贵州白山云科技股份有限公司","优刻得科技股份有限公司","北京数美时代科技有限公司","蓝汛通信技术有限责任公司","北京旷视科技有限公司"]],
+      ["零售","零售",["阿里云计算有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","深信服科技股份有限公司","京东云计算有限公司","网易传媒科技（北京）有限公司","北京神州绿盟科技有限公司","北京奇虎科技有限公司","神策网络科技（北京）有限公司"]],
+      ["战略","战略",["阿里云计算有限公司","华为技术有限公司","亚马逊通技术服务（北京）有限公司","京东云计算有限公司","北京金山云网络技术有限公司","七牛智能科技有限公司","北京尘锋信息技术有限公司"]],
+      ["运营商","运营商",["阿里云计算有限公司","华为技术有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","深信服科技股份有限公司","网易传媒科技（北京）有限公司","北京神州绿盟科技有限公司","北京奇虎科技有限公司","北京天融信网络安全技术有限公司","北京金山云网络技术有限公司","贵州白山云科技股份有限公司","北京字节跳动科技有限公司","亚信科技（中国）有限公司"]],
+      ["消费电子","消费电子",["阿里云计算有限公司","华为技术有限公司","北京百度网讯科技有限公司","亚马逊通技术服务（北京）有限公司","奇安信网神信息技术（北京）股份有限公司","科大讯飞股份有限公司","联通数字科技有限公司","北京奇虎科技有限公司","七牛智能科技有限公司","贵州白山云科技股份有限公司","北京火山引擎科技有限公司","杭州安恒信息技术股份有限公司","高德软件有限公司","达梦数据库股份有限公司","北京人大金仓信息技术股份有限公司"]],
+    ];
+    const _imRows=[]; let _imk=1;
+    _IMSEED.forEach(([l1,ind,rivals])=>{
+      rivals.forEach((rv,i)=>{ _imRows.push({id:"im"+(_imk++),l1,industry:ind,rivalName:rv,priority:i+1}); });
+    });
+    db.industryMap=_imRows;
+    db._migIndustryMapV2=true;
+  }
+  // 实时联动：将「政府敏感资质清单」同步到腾讯云资质库（每次加载都执行）
+  syncSensitiveLink(db);
+  localStorage.setItem(DBKEY,JSON.stringify(db));
+  return db;
+}
+
+/* ===================== 政府敏感资质清单 ←→ 资质库 敏感字段联动 =====================
+ * 规则：
+ * 1) 清单中的资质若资质库无同名项，则自动导入（sensitive=true，类别/分类/供货范围为 mock）；
+ * 2) 资质库中每条资质的敏感字段实时按「是否在清单中」刷新：在清单中=true，不在=false；
+ * 3) 在清单里增删改后，资质库敏感字段立即联动（加载时 + 保存编辑后均会调用本函数）。
+ */
+function syncSensitiveLink(db){
+  if(!db||!Array.isArray(db.qualification)) return db;
+  const sens=Array.isArray(db.sensitive)?db.sensitive:[];
+  // 资质分类（资质分类列）的 mock 推断：按名称特征归类
+  const mockSub=(name)=>{
+    if(/ISO/i.test(name)) return "体系认证类";
+    if(/CCRC|信息安全服务|安全服务|风险评估|应急处理|安全集成|安全运维|软件安全开发|CNNVD|CNCERT|信息安全漏洞|数据安全管理|DSM|云计算服务安全评估|云平台资质/.test(name)) return "安全服务类";
+    if(/企业能力|CMMI|软件能力成熟度|SPCA|高新技术|知识产权|信息系统建设和服务/.test(name)) return "企业认证类";
+    if(/售后服务/.test(name)) return "服务认证类";
+    if(/注册资本|成立年限|财务审计|专职技术人员|可信云服务认证/.test(name)) return "基本条件类";
+    return "其他类";
+  };
+  // 1) 导入清单中缺失的资质（按名称去重）
+  const qNames=new Set(db.qualification.map(q=>q.name));
+  sens.forEach(s=>{
+    if(!s||!s.name||qNames.has(s.name)) return;
+    db.qualification.push({
+      id:"qs_"+s.id,
+      name:s.name,
+      aliases:[],
+      category:"公司资质",                                  // mock
+      subCategory:mockSub(s.name),                           // mock
+      scopes:["云计算/IaaS","数据库","安全产品","音视频"],   // mock：默认覆盖全部供货范围
+      level:"有效",
+      validTo:"长期",
+      entity:"腾讯云计算（北京）有限责任公司",
+      sensitive:true,
+      sensitiveDim:Array.isArray(s.dims)?s.dims.slice():[],
+      proofUrl:"#",
+      status:"生效"
+    });
+    qNames.add(s.name);
+  });
+  // 2) 按是否属于政府敏感资质清单，实时刷新敏感字段（同时同步敏感维度）
+  const sensMap=new Map(sens.map(s=>[s.name,s]));
+  db.qualification.forEach(q=>{
+    const hit=sensMap.get(q.name);
+    q.sensitive=!!hit;
+    if(hit) q.sensitiveDim=Array.isArray(hit.dims)?hit.dims.slice():[];
+  });
+  return db;
+}
+function save(){localStorage.setItem(DBKEY,JSON.stringify(DB));}
+function rows(tbl){return DB[tbl]||[];}
+
+/* ===================== 路由/渲染 ===================== */
+let current="overview";
+let editing={tbl:null,id:null};
+
+function renderNav(){
+  const nav=$("#nav");
+  let html=`<a class="${current==='overview'?'on':''}" data-k="overview">📊 <span class="lbl">概览</span></a>`;
+  NAV_GROUPS.forEach(g=>{
+    html+=`<div class="grp">${g}</div>`;
+    Object.entries(ENTITIES).filter(([,e])=>e.group===g && !e.hidden).forEach(([k,e])=>{
+      html+=`<a class="${current===k?'on':''}" data-k="${k}">${e.icon} <span class="lbl">${e.label}</span></a>`;
+    });
+  });
+  nav.innerHTML=html;
+  $$("#nav a").forEach(a=>a.onclick=()=>{current=a.dataset.k;drillRival=null;renderAll();});
+}
+
+function renderAll(){
+  renderNav();
+  if(current==="overview"){renderOverview();return;}
+  if(current==="rival"&&drillRival){renderRivalDrill(drillRival);return;}
+  renderEntity(current);
+}
+
+/* ===================== 友商资质下钻（友商主数据 → 该友商资质表） ===================== */
+let drillRival=null;
+let drillCat="全部";
+function renderRivalDrill(rivalName){
+  const cfg=ENTITIES.rivalQual;
+  const CATS=["全部","公司资质","业绩证明","产品资质","员工资质","软著专利"];
+  $("#crumb").innerHTML=`<a data-back="1" style="color:#2b6cb0;cursor:pointer;text-decoration:underline">友商主数据</a> <span class="muted">/</span> ${esc(rivalName)} · 资质`;
+  $("#topOps").innerHTML=`<button class="btn" data-back="1">← 返回友商列表</button><button class="btn primary" id="opAddRQ">+ 新增资质</button>`;
+  const all=rows("rivalQual").filter(r=>r.rivalName===rivalName);
+  if(drillCat!=="全部" && !CATS.includes(drillCat)) drillCat="全部";
+  const list=drillCat==="全部"?all:all.filter(r=>(r.category||"")===drillCat);
+  const tab=(c)=>{const on=drillCat===c;const n=c==="全部"?all.length:all.filter(r=>(r.category||"")===c).length;
+    return `<button class="rqtab" data-cat="${esc(c)}" style="border:1px solid ${on?'#2b6cb0':'#d0d7de'};background:${on?'#2b6cb0':'#fff'};color:${on?'#fff':'#444'};border-radius:16px;padding:5px 14px;font-size:13px;cursor:pointer;margin:0 8px 8px 0;transition:all .15s">${esc(c)} <b style="font-weight:600">${n}</b></button>`;};
+  const tabs=CATS.map(tab).join("");
+  const body=list.length? list.map(r=>`<tr>
+      ${cfg.cols.map(col=>`<td${col.w?` style="width:${col.w}"`:""}>${cellRender(col,r[col.key],r)}</td>`).join("")}
+      <td><div class="rowops">
+        <button class="btn sm" data-edit="${r.id}">编辑</button>
+        <button class="btn sm danger" data-del="${r.id}">删除</button>
+      </div></td>
+    </tr>`).join("") : `<tr><td colspan="${cfg.cols.length+1}"><div class="empty">该分类下暂无资质，点击右上角「新增资质」添加</div></td></tr>`;
+  $("#content").innerHTML=`
+    <div class="panel">
+      <div class="panel-bar">
+        <span class="desc">友商「${esc(rivalName)}」资质清单（字段对齐腾讯云资质库口径）</span>
+        <span class="muted" style="font-size:12px">当前 ${list.length} 条 / 共 ${all.length} 条</span>
+      </div>
+      <div style="padding:12px 14px 4px;display:flex;flex-wrap:wrap;align-items:center">${tabs}</div>
+      <div style="overflow:auto">
+      <table><thead><tr>${cfg.cols.map(c=>`<th${c.w?` style="width:${c.w}"`:""}>${c.label}</th>`).join("")}<th style="width:120px">操作</th></tr></thead>
+      <tbody>${body}</tbody></table>
+      </div>
+    </div>`;
+  $$("[data-back]").forEach(b=>b.onclick=()=>{drillRival=null;renderAll();});
+  $$(".rqtab").forEach(b=>b.onclick=()=>{drillCat=b.dataset.cat;renderAll();});
+  $("#opAddRQ").onclick=()=>openEdit("rivalQual",null,{rivalName,category:drillCat==="全部"?"公司资质":drillCat});
+  $$("[data-edit]").forEach(b=>b.onclick=()=>openEdit("rivalQual",b.dataset.edit));
+  $$("[data-del]").forEach(b=>b.onclick=()=>delRow("rivalQual",b.dataset.del));
+}
+
+function renderOverview(){
+  $("#crumb").textContent="概览";$("#topOps").innerHTML="";
+  const q=rows("qualification");
+  const expiring=q.filter(x=>{const d=daysTo(x.validTo);return d>=0&&d<120;}).length;
+  const expired=q.filter(x=>daysTo(x.validTo)<0).length;
+  const sens=q.filter(x=>x.sensitive).length;
+  const c=$("#content");
+  c.innerHTML=`
+    <div class="stats">
+      <div class="stat"><div class="k">资质总数</div><div class="v">${q.length}<small> 项</small></div></div>
+      <div class="stat warn"><div class="k">临期资质（&lt;120天）</div><div class="v">${expiring}<small> 项</small></div></div>
+      <div class="stat bad"><div class="k">已过期</div><div class="v">${expired}<small> 项</small></div></div>
+      <div class="stat"><div class="k">敏感资质</div><div class="v">${sens}<small> 项</small></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">友商</div><div class="v">${rows("rival").length}</div></div>
+      <div class="stat"><div class="k">友商资质</div><div class="v">${rows("rivalQual").length}</div></div>
+      <div class="stat"><div class="k">行业映射</div><div class="v">${rows("industryMap").length}</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-bar"><b>临期 / 过期资质提醒</b><span class="desc">有效期 120 天内或已过期，请及时续期</span></div>
+      ${renderExpiringTable(q)}
+    </div>`;
+}
+function renderExpiringTable(q){
+  const list=q.filter(x=>daysTo(x.validTo)<120).sort((a,b)=>daysTo(a.validTo)-daysTo(b.validTo));
+  if(!list.length)return `<div class="empty">暂无临期资质 🎉</div>`;
+  return `<table><thead><tr><th>资质名称</th><th>等级</th><th>有效期至</th><th>剩余</th></tr></thead><tbody>
+    ${list.map(x=>{const d=daysTo(x.validTo);return `<tr><td>${esc(x.name)}</td><td>${esc(x.level)}</td><td>${validBadge(x.validTo)}</td><td>${d<0?'<span class="expired">已过期</span>':`<span class="expiring">${d} 天</span>`}</td></tr>`;}).join("")}
+  </tbody></table>`;
+}
+
+let searchKw="", filterScope="", filterCat="", curPage=1, colFilters={};
+const PAGE_SIZE=10;
+const CAT_TABS=["全部","公司资质","业绩证明","产品资质","员工资质","软著专利"];
+function renderEntity(key){
+  const cfg=ENTITIES[key];searchKw="";filterScope="";filterCat="";curPage=1;colFilters={};
+  $("#crumb").textContent=cfg.label;
+  $("#topOps").innerHTML=cfg.readonly
+    ? `<span class="muted" style="font-size:12px">只读表（系统写入）</span>`
+    : `<button class="btn" id="opImport">⬆ 导入 CSV</button><button class="btn" id="opExport">⬇ 导出 CSV</button><button class="btn primary" id="opAdd">+ 新增</button>`;
+  drawTable(key);
+  if(!cfg.readonly){
+    $("#opAdd").onclick=()=>openEdit(key,null);
+    $("#opExport").onclick=()=>exportCSV(key);
+    $("#opImport").onclick=()=>{$("#importFile").onchange=e=>importCSV(key,e.target.files[0]);$("#importFile").click();};
+  }
+}
+
+// 表头列筛选下拉：选项随其他列/搜索级联收窄
+function thFilter(key,col){
+  const cfg=ENTITIES[key];
+  let d=rows(cfg.table);
+  if(searchKw){const k=searchKw.toLowerCase();d=d.filter(r=>JSON.stringify(r).toLowerCase().includes(k));}
+  cfg.cols.forEach(c=>{ if(c.filter&&c.key!==col.key&&colFilters[c.key]) d=d.filter(r=>String(r[c.key]??"")===colFilters[c.key]); });
+  const opts=[...new Set(d.map(r=>String(r[col.key]??"")).filter(x=>x!==""))].sort((a,b)=>a.localeCompare(b,"zh"));
+  const cur=colFilters[col.key]||"";
+  return `<select class="thf${cur?' on':''}" data-fcol="${col.key}"><option value="">全部</option>${opts.map(o=>`<option ${cur===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+}
+function drawTable(key){
+  const cfg=ENTITIES[key];
+  let data=rows(cfg.table);
+  // 搜索 + 供货范围筛选 + 类别筛选
+  if(searchKw){const k=searchKw.toLowerCase();data=data.filter(r=>JSON.stringify(r).toLowerCase().includes(k));}
+  if(key==="qualification"&&filterScope){data=data.filter(r=>(r.scopes||[]).includes(filterScope));}
+  if(key==="qualification"&&filterCat){data=data.filter(r=>(r.category||"")===filterCat);}
+  // 通用表头列筛选（cols 上标记 filter:true）
+  cfg.cols.forEach(col=>{ if(col.filter&&colFilters[col.key]) data=data.filter(r=>String(r[col.key]??"")===colFilters[col.key]); });
+  const scopeFilter = key==="qualification"
+    ? `<select id="fScope"><option value="">全部供货范围</option>${SCOPES.map(s=>`<option ${filterScope===s?'selected':''}>${s}</option>`).join("")}</select>` : "";
+  // 类别筛选按钮条（仅腾讯云资质库）
+  const catBar = key==="qualification" ? (()=>{
+    const all=rows("qualification");
+    return `<div class="cattabs">${CAT_TABS.map(c=>{
+      const isAll=c==="全部";
+      const n=isAll?all.length:all.filter(r=>(r.category||"")===c).length;
+      const active=isAll?!filterCat:(filterCat===c);
+      return `<button data-cat="${isAll?'':c}" class="${active?'on':''}">${c}<span class="cnum">${n}</span></button>`;
+    }).join("")}</div>`;
+  })() : "";
+  const opCol = cfg.readonly?"":`<th style="width:120px">操作</th>`;
+  // 分页
+  const total=data.length;
+  const totalPages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+  if(curPage>totalPages)curPage=totalPages;
+  if(curPage<1)curPage=1;
+  const pageData=data.slice((curPage-1)*PAGE_SIZE,curPage*PAGE_SIZE);
+  const body = pageData.length? pageData.map(r=>`<tr>
+      ${cfg.cols.map(col=>`<td${col.w?` style="width:${col.w}"`:""}>${cellRender(col,r[col.key],r)}</td>`).join("")}
+      ${cfg.readonly?"":`<td><div class="rowops">
+        <button class="btn sm" data-edit="${r.id}">编辑</button>
+        <button class="btn sm danger" data-del="${r.id}">删除</button>
+      </div></td>`}
+    </tr>`).join("") : `<tr><td colspan="${cfg.cols.length+1}"><div class="empty">暂无数据${cfg.readonly?"":"，点击右上角「新增」添加"}</div></td></tr>`;
+  const pager = totalPages>1? `<div class="pager">
+        <span class="pginfo">共 ${total} 条 · 每页 ${PAGE_SIZE} 条</span>
+        <button class="btn sm" data-pg="prev" ${curPage<=1?'disabled':''}>上一页</button>
+        <span class="pginfo">第 ${curPage} / ${totalPages} 页</span>
+        <button class="btn sm" data-pg="next" ${curPage>=totalPages?'disabled':''}>下一页</button>
+      </div>` : "";
+  $("#content").innerHTML=`
+    <div class="panel">
+      ${catBar}
+      <div class="panel-bar">
+        <input class="search" id="kw" placeholder="🔍 搜索…" value="${esc(searchKw)}" />
+        ${scopeFilter}
+        <span class="desc">${esc(cfg.desc)}</span>
+        <span class="muted" style="font-size:12px">共 ${data.length} 条</span>
+      </div>
+      <div style="overflow:auto">
+      <table><thead><tr>${cfg.cols.map(c=>`<th${c.w?` style="width:${c.w}"`:""}>${c.label}${c.filter?thFilter(key,c):""}</th>`).join("")}${opCol}</tr></thead>
+      <tbody>${body}</tbody></table>
+      </div>
+      ${pager}
+    </div>`;
+  const kw=$("#kw");kw.oninput=()=>{searchKw=kw.value;curPage=1;const pos=kw.selectionStart;drawTable(key);const nk=$("#kw");nk.focus();nk.setSelectionRange(pos,pos);};
+  if($("#fScope"))$("#fScope").onchange=e=>{filterScope=e.target.value;curPage=1;drawTable(key);};
+  $$("[data-fcol]").forEach(s=>s.onchange=()=>{colFilters[s.dataset.fcol]=s.value;curPage=1;drawTable(key);});
+  $$("[data-cat]").forEach(b=>b.onclick=()=>{filterCat=b.dataset.cat;curPage=1;drawTable(key);});
+  $$("[data-pg]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.pg==="prev"&&curPage>1)curPage--;
+    if(b.dataset.pg==="next"&&curPage<totalPages)curPage++;
+    drawTable(key);
+  });
+  $$("[data-edit]").forEach(b=>b.onclick=()=>openEdit(key,b.dataset.edit));
+  $$("[data-del]").forEach(b=>b.onclick=()=>delRow(key,b.dataset.del));
+  $$("[data-rdrill]").forEach(a=>a.onclick=(e)=>{e.preventDefault();drillRival=a.dataset.rdrill;drillCat="全部";renderAll();});
+}
+
+function cellRender(col,val,row){
+  switch(col.type){
+    case "tags": return (val||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")||'<span class="muted">-</span>';
+    case "clip": {
+      if(val==null||val==="") return '<span class="muted">-</span>';
+      const one=String(val).replace(/\s+/g," ").trim();
+      return `<div class="clip1" title="${esc(one)}">${esc(one)}</div>`;
+    }
+    case "valid": return validBadge(val);
+    case "subcat": return val?`<span class="pill mute">${esc(val)}</span>`:'<span class="muted">-</span>';
+    case "validmonths": {
+      const d=daysTo(val);
+      if(val==="长期"||d>=99999) return `<span class="pill ok">长期</span>`;
+      if(d<0) return `<span class="pill bad">已过期</span>`;
+      if(d<180) return `<span class="pill warn">&lt;6个月</span>`;
+      return `<span class="pill ok">&gt;6个月</span>`;
+    }
+    case "sensitive": return val?`<span class="pill bad">敏感</span>`:`<span class="muted">否</span>`;
+    case "status": return val==="停用"?`<span class="pill mute">停用</span>`:`<span class="pill ok">生效</span>`;
+    case "tier": return `<span class="pill ok">${esc(val||"-")}</span>`;
+    case "rivaldrill": return `<a class="rdrill" data-rdrill="${esc(val)}" style="color:#2b6cb0;cursor:pointer;text-decoration:underline;font-weight:600">${esc(val==null?"":val)}</a>`;
+    case "boolpill": return val?`<span class="pill ok">具备</span>`:`<span class="pill mute">不具备</span>`;
+    case "action": return val==="REMOVED"?`<span class="pill bad">硬剔除</span>`:val==="OPTIONAL"?`<span class="pill warn">可选</span>`:`<span class="pill ok">保留</span>`;
+    default: return esc(val==null?"":val)||'<span class="muted">-</span>';
+  }
+}
+
+/* ===================== 增删改 ===================== */
+function openEdit(key,id,preset){
+  const cfg=ENTITIES[key];
+  const rec=id?rows(cfg.table).find(r=>r.id===id):(preset?{...preset}:{});
+  editing={tbl:cfg.table,id:id||null,key};
+  $("#dlgTitle").textContent=(id?"编辑 · ":"新增 · ")+cfg.label;
+  $("#formGrid").innerHTML=cfg.fields.map(f=>fieldRender(f,rec[f.key])).join("");
+  $("#editMask").classList.remove("hidden");
+}
+function fieldRender(f,val){
+  const cls=f.full?"fld full":"fld";
+  const lbl=`<label>${esc(f.label)}${f.required?' <span class="req">*</span>':''}</label>`;
+  const hint=f.hint?`<span class="hint">${esc(f.hint)}</span>`:"";
+  let ctrl="";
+  if(f.type==="textarea") ctrl=`<textarea data-f="${f.key}">${esc(val||"")}</textarea>`;
+  else if(f.type==="select") ctrl=`<select data-f="${f.key}">${f.options.map(o=>`<option ${val===o?'selected':''}>${o}</option>`).join("")}</select>`;
+  else if(f.type==="refselect"){const opts=rows(f.ref).map(r=>r[f.refKey]);ctrl=`<select data-f="${f.key}"><option value="">（请选择）</option>${opts.map(o=>`<option ${val===o?'selected':''}>${esc(o)}</option>`).join("")}</select>`;}
+  else if(f.type==="multiselect"){ const arr=val||[]; ctrl=`<div data-multi="${f.key}" style="display:flex;flex-wrap:wrap;gap:8px">${f.options.map(o=>`<label class="switch"><input type="checkbox" value="${o}" ${arr.includes(o)?'checked':''}/> ${o}</label>`).join("")}</div>`;}
+  else if(f.type==="dimselect"){ const arr=Array.isArray(val)?val:(val?[val]:[]); const dims=[...new Set(rows("sensitive").flatMap(s=>s.dims||[]))]; ctrl= dims.length? `<div data-multi="${f.key}" style="display:flex;flex-wrap:wrap;gap:8px">${dims.map(o=>`<label class="switch"><input type="checkbox" value="${esc(o)}" ${arr.includes(o)?'checked':''}/> ${esc(o)}</label>`).join("")}</div>` : `<span class="muted" style="font-size:12px">「政府敏感资质清单」暂无敏感维度，请先到该清单维护</span>`;}
+  else if(f.type==="bool") ctrl=`<label class="switch"><input type="checkbox" data-f="${f.key}" ${val?'checked':''}/> 是</label>`;
+  else if(f.type==="tags") ctrl=`<input data-f="${f.key}" data-tags="1" value="${esc((val||[]).join(", "))}" />`;
+  else if(f.type==="number") ctrl=`<input type="number" data-f="${f.key}" value="${esc(val==null?"":val)}" />`;
+  else if(f.type==="date") ctrl=`<input type="date" data-f="${f.key}" value="${esc(val||"")}" />`;
+  else ctrl=`<input data-f="${f.key}" value="${esc(val==null?"":val)}" />`;
+  return `<div class="${cls}">${lbl}${ctrl}${hint}</div>`;
+}
+function collectForm(){
+  const obj={};
+  $$("#formGrid [data-f]").forEach(el=>{
+    const k=el.dataset.f;
+    if(el.type==="checkbox") obj[k]=el.checked;
+    else if(el.dataset.tags) obj[k]=el.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+    else if(el.type==="number") obj[k]=el.value===""?null:Number(el.value);
+    else obj[k]=el.value;
+  });
+  $$("#formGrid [data-multi]").forEach(box=>{
+    obj[box.dataset.multi]=$$('input:checked',box).map(i=>i.value);
+  });
+  return obj;
+}
+function saveEdit(){
+  const cfg=ENTITIES[editing.key];
+  const data=collectForm();
+  // 必填校验
+  const miss=cfg.fields.filter(f=>f.required&&(!data[f.key]||(Array.isArray(data[f.key])&&!data[f.key].length)));
+  if(miss.length){toast("请填写："+miss.map(m=>m.label).join("、"));return;}
+  const list=DB[editing.tbl];
+  if(editing.id){const i=list.findIndex(r=>r.id===editing.id);list[i]={...list[i],...data};toast("已保存修改");}
+  else{data.id=uid(editing.key);list.push(data);toast("已新增");}
+  syncSensitiveLink(DB);   // 清单/资质库改动后实时联动敏感字段
+  save();closeEdit();renderAll();
+}
+let pendingDel=null;
+function delRow(key,id){
+  const cfg=ENTITIES[key];
+  const rec=rows(cfg.table).find(r=>r.id===id);
+  const name=rec?(rec.name||rec.qualName||rec.code||rec.id):id;
+  pendingDel={key,id};
+  $("#confirmText").innerHTML=`确认删除「<b>${esc(name)}</b>」？<br/>该操作不可撤销。`;
+  $("#confirmMask").classList.remove("hidden");
+}
+function closeConfirm(){$("#confirmMask").classList.add("hidden");pendingDel=null;}
+function doDel(){
+  if(!pendingDel)return;
+  const {key,id}=pendingDel;
+  const cfg=ENTITIES[key];
+  DB[cfg.table]=rows(cfg.table).filter(r=>r.id!==id);
+  syncSensitiveLink(DB);   // 清单条目删除后实时联动敏感字段
+  save();closeConfirm();toast("已删除");renderAll();
+}
+function closeEdit(){$("#editMask").classList.add("hidden");}
+
+/* ===================== CSV 导入导出 ===================== */
+function exportCSV(key){
+  const cfg=ENTITIES[key];const list=rows(cfg.table);
+  const keys=cfg.fields.length?cfg.fields.map(f=>f.key):Object.keys(list[0]||{id:1});
+  const head=["id",...keys.filter(k=>k!=="id")];
+  const lines=[head, ...list.map(r=>head.map(k=>{
+    let v=r[k];if(Array.isArray(v))v=v.join("|");if(typeof v==="boolean")v=v?"是":"否";return v==null?"":v;
+  }))];
+  const csv="\ufeff"+lines.map(r=>r.map(c=>{const s=String(c).replace(/"/g,'""');return /[",\n]/.test(s)?`"${s}"`:s;}).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download=`${cfg.label}_${new Date().toISOString().slice(0,10)}.csv`;a.click();URL.revokeObjectURL(a.href);
+  toast("已导出 CSV");
+}
+function importCSV(key,file){
+  if(!file)return;const cfg=ENTITIES[key];
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const text=String(e.target.result).replace(/^\ufeff/,"");
+      const rowsArr=parseCSV(text);if(rowsArr.length<2){toast("CSV 无数据行");return;}
+      const head=rowsArr[0];let added=0,updated=0;
+      const tagKeys=new Set(cfg.fields.filter(f=>f.type==="tags"||f.type==="multiselect").map(f=>f.key));
+      const boolKeys=new Set(cfg.fields.filter(f=>f.type==="bool").map(f=>f.key));
+      const numKeys=new Set(cfg.fields.filter(f=>f.type==="number").map(f=>f.key));
+      rowsArr.slice(1).forEach(cells=>{
+        if(!cells.length||cells.every(c=>c==="")) return;
+        const obj={};head.forEach((h,i)=>{
+          let v=cells[i]==null?"":cells[i];
+          if(tagKeys.has(h)) v=v?v.split("|").map(s=>s.trim()).filter(Boolean):[];
+          else if(boolKeys.has(h)) v=(v==="是"||v==="true"||v==="1");
+          else if(numKeys.has(h)) v=v===""?null:Number(v);
+          obj[h]=v;
+        });
+        const list=DB[cfg.table];
+        const ex=obj.id&&list.find(r=>r.id===obj.id);
+        if(ex){Object.assign(ex,obj);updated++;}
+        else{obj.id=obj.id||uid(key);list.push(obj);added++;}
+      });
+      save();renderAll();toast(`导入完成：新增 ${added}、更新 ${updated}`);
+    }catch(err){toast("导入失败："+err.message);}
+  };
+  reader.readAsText(file);
+}
+function parseCSV(text){
+  const rows=[];let row=[],cur="",inQ=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(inQ){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else inQ=false;}else cur+=ch;}
+    else{if(ch==='"')inQ=true;else if(ch===","){row.push(cur);cur="";}
+      else if(ch==="\n"){row.push(cur);rows.push(row);row=[];cur="";}
+      else if(ch==="\r"){}else cur+=ch;}
+  }
+  if(cur!==""||row.length){row.push(cur);rows.push(row);}
+  return rows;
+}
+
+/* ===================== 初始化 ===================== */
+$("#dlgSave").onclick=saveEdit;
+$("#dlgCancel").onclick=closeEdit;
+$("#dlgClose").onclick=closeEdit;
+$("#editMask").addEventListener("click",e=>{if(e.target.id==="editMask")closeEdit();});
+$("#confirmOk").onclick=doDel;
+$("#confirmCancel").onclick=closeConfirm;
+$("#confirmClose").onclick=closeConfirm;
+$("#confirmMask").addEventListener("click",e=>{if(e.target.id==="confirmMask")closeConfirm();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeEdit();closeConfirm();}});
+renderAll();
+</script>
+</body>
+</html>

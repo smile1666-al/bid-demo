@@ -1,0 +1,2231 @@
+<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du wp14">
+  <w:body>
+    <w:p w14:paraId="7925F35D" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="9"/>
+        </w:numPr>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>需要销管提供对应材料或case</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3FF61FAF" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>红字：需要销管确认的点，可直接在后方回复</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="602A61CD" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>如果有其他需要补充的，也请自主补充～</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="54F6DE85" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="1DC3877C" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="3"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>销售发起需求</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="71315A7D" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="8"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>销售需要</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>输入</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>什么信息？</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0D696154" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="1"/>
+          <w:numId w:val="8"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>招标材料</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>（必填）：</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1EC786FE" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="21"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1552"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>招标书</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="67928FF1" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1552"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:noProof/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="3541BF81" wp14:editId="365C8F28">
+            <wp:extent cx="3436444" cy="3889339"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:docPr id="2" name="picture" descr="descript"/>
+            <wp:cNvGraphicFramePr/>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="3" name="picture" descr="descript"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill rotWithShape="1">
+                    <a:blip r:embed="rId5"/>
+                    <a:stretch/>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="3436444" cy="3889339"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7CA9104D" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1552"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:noProof/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="17ECBC76" wp14:editId="7006C6EB">
+            <wp:extent cx="3476910" cy="6936886"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:docPr id="5" name="picture" descr="descript"/>
+            <wp:cNvGraphicFramePr/>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="6" name="picture" descr="descript"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill rotWithShape="1">
+                    <a:blip r:embed="rId6"/>
+                    <a:stretch/>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="3476910" cy="6936886"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7CE34E8F" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1552"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:noProof/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="4F0A0D39" wp14:editId="4FAA1441">
+            <wp:extent cx="4774565" cy="5403814"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:docPr id="8" name="picture" descr="descript"/>
+            <wp:cNvGraphicFramePr/>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="9" name="picture" descr="descript"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill rotWithShape="1">
+                    <a:blip r:embed="rId5"/>
+                    <a:stretch/>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="4774565" cy="5403814"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3749B611" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1552"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="21DA763B" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="22"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1552"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>评分表</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="54F676EC" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="23"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1552"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>资质列表</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>（不带分值）</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0E3D0C23" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="1"/>
+          <w:numId w:val="8"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>模糊输入：</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>相比</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>某个友商或某三个友商</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>我们更有优势的资质是什么？</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="57074A5E" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="1"/>
+          <w:numId w:val="8"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>友商名称（非必填）</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4DBCE611" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="1"/>
+          <w:numId w:val="8"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>供货范围（必填）</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="62D305EC" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="1"/>
+          <w:numId w:val="8"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="DE3C36"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="DE3C36"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>是否还有其他需要销售必需提供的输入？</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="54971037" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1112"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>项目预算 （腾讯可签单金额）</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4255F3E2" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1112"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:noProof/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="4AD7E591" wp14:editId="578ED15A">
+            <wp:extent cx="3257940" cy="3129899"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:docPr id="11" name="picture" descr="descript"/>
+            <wp:cNvGraphicFramePr/>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="12" name="picture" descr="descript"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill rotWithShape="1">
+                    <a:blip r:embed="rId7"/>
+                    <a:stretch/>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="3257940" cy="3129899"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="767A0023" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="41643327" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="3"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>需求澄清（多轮沟通阶段）</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3C0B437F" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="13"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>对标前沟通项目，如下6点初步跟销售沟通：</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1729414C" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="11"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>明确当前所处阶段：立项前 或立项后</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="24BAB224" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="11"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>是否已经确定采购方式</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>：</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>公开招标、邀请招标</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>——仅立项前有用？再确认</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2950C507" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="11"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>看客户性质，属于政府采购 or 企业采购</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1AA36EFE" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="24"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>排他性要求</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0AE5CAC3" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="25"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>政府、企业的特点</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2CA04F11" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="26"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>政府、企业对资质的偏好要求</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1D0609CF" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="27"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>如何判断客户类型属于政府？关联关系底表</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0BB2FA62" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="28"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:noProof/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="1D025632" wp14:editId="7DB1703C">
+            <wp:extent cx="4708525" cy="2515898"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:docPr id="14" name="picture" descr="descript"/>
+            <wp:cNvGraphicFramePr/>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="15" name="picture" descr="descript"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill rotWithShape="1">
+                    <a:blip r:embed="rId8"/>
+                    <a:stretch/>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="4708525" cy="2515898"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6C3C2D35" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="4"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>友商范围</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>（引导他们只聚焦在3家及以内），避免失焦</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="5B9F3F84" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="29"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>每个友商的核心主体清单</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rStyle w:val="a3"/>
+          <w:strike/>
+        </w:rPr>
+        <w:fldChar w:fldCharType="begin"/>
+      <w:instrText>HYPERLINK https://doc.weixin.qq.com/sheet/e3_AZAAGQaYAHMCNdsvaj2d0Szy19kxa?scode=AJEAIQdfAAooOABhZLAZAAGQaYAHM&amp;tab=BB08J2 docLink \tdft Doc \tdfe 1 \tdfid i.1970325010981265.1688856094579088_e3.773813866nG1B \tdlt inline \tdlf FromPaste \tdtf 1 \l \tdsub docLink \tdkey kl0ynw</w:instrText><w:fldChar w:fldCharType="separate"/><w:t>友商清单 标前需求</w:t><w:fldChar w:fldCharType="end"/></w:r>
+      
+      
+      
+      
+      
+      
+      
+    </w:p>
+    <w:p w14:paraId="07548F23" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="30"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:t>友商特点</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="5203DF92" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="31"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>友商优势资质：用于是哪个友商 cy:通过友商资质底表，可查到友商优势资质</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="79A4C42B" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1656"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>lib上面:</w:t>
+      </w:r>
+      <w:hyperlink r:id="rId9" w:tgtFrame="dlt" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+          </w:rPr>
+          <w:t>https://lib.woa.com/index.html#/product/index</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="4106A78C" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="14"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>供货范围：根据产品来选资质，需要跟售前确认资质跟产品的相关度</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="37567E80" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="32"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>产研团队维护在云知、iwiki的产品优势资质</w:t>
+      <w:fldChar w:fldCharType="begin"/><w:instrText>MENTION_WXWORK at-1779181719489-wozbKqDgAAohX56tvCFgI5jRgoT2WQ2g 1688854426240541 1688856094579088 w3_AZ8ATgatACwCNONinFB5rRNGjcP8v \tdkey dmlb7a</w:instrText><w:fldChar w:fldCharType="separate"/><w:t>@tiantianhao(郝天天)</w:t><w:fldChar w:fldCharType="end"/></w:r>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </w:p>
+    <w:p w14:paraId="0C3FC9C6" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1656"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:hyperlink r:id="rId10" w:tgtFrame="dlt" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+          </w:rPr>
+          <w:t>https://csig.lexiangla.com/csig/prefecture/document-magazine?company_from=csig&amp;menuId=129</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="062C592C" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1656"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="PingFang SC" w:eastAsia="PingFang SC" w:hAnsi="PingFang SC" w:cs="PingFang SC"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>产品资质的资料就是这个网页，每个产品下面的标前指引文档</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6E658ED9" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="1656"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:noProof/>
+          <w:color w:val="2972F4"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="1B2BB738" wp14:editId="772097E9">
+            <wp:extent cx="4708525" cy="4108235"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:docPr id="17" name="picture" descr="descript"/>
+            <wp:cNvGraphicFramePr/>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="18" name="picture" descr="descript"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill rotWithShape="1">
+                    <a:blip r:embed="rId11"/>
+                    <a:stretch/>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="4708525" cy="4108235"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="49261EEE" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="17"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>lib-竞争沙盘推演 查到的友商信息要有在网站复核的过程——当前的系统信息不太准。</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="567D734A" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:leftChars="400" w:left="880"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>6. 注意：输出内容前必须经过交叉检查</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="25BCCE21" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="573C7F36" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="33"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>提供给新来的助理学习的资料</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="46E90F70" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="6"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:hyperlink r:id="rId12" w:tgtFrame="dtf" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+          </w:rPr>
+          <w:t>【进阶】投标经理赋能培训</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="760206D6" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="6"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:hyperlink r:id="rId13" w:tgtFrame="dtf" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+          </w:rPr>
+          <w:t>【进阶】投标经理赋能培训</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="46CD4710" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="20"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>其他补充</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4C2C0C73" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rStyle w:val="a3"/>
+        </w:rPr>
+        <w:fldChar w:fldCharType="begin"/>
+      <w:instrText>HYPERLINK https://doc.weixin.qq.com/sheet/e3_AZ8ATgatACwCNZH8Rz9vfR3K1YU39?scode=AJEAIQdfAAoF5EfXDS docLink \tdft Doc \tdfe 1 \tdfid i.1970325010981265.1688854904786591_e3.779108771vDvD \tdlt inline \tdlf FromPaste \tdtf 1 \l \tdsub docLink \tdkey 50ysdf</w:instrText><w:fldChar w:fldCharType="separate"/><w:t>公司资质-申请条件</w:t><w:fldChar w:fldCharType="end"/></w:r>
+      
+      
+      
+      
+      
+      
+      
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>：用于判断资质是否符合政府资质要求</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="50E6773C" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="3479225F" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="26286DBB" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="3"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>资质匹配与解析</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="780662E4" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="12"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>lib文档库</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="280CBB5E" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="12"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:t>lib友商资质库</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0B7CC66A" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="34"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>除了沙盘150家竞对26家网站其余网站清单</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4CD48C00" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="200" w:firstLine="360"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:b/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+        <w:t>1、中国国家信息安全漏洞库（CNNVD）技术支撑单位</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+        <w:t>：</w:t>
+      </w:r>
+      <w:hyperlink r:id="rId14" w:tgtFrame="dkey" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+            <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+            <w:sz w:val="18"/>
+          </w:rPr>
+          <w:t>国家信息安全漏洞库</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="110BBE62" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="200" w:firstLine="360"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:b/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+        <w:t>2、通过云计算服务安全评估的云平台</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0A937C0A" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="200" w:firstLine="360"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+      </w:pPr>
+      <w:hyperlink r:id="rId15" w:tgtFrame="dkey" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+            <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+            <w:sz w:val="18"/>
+          </w:rPr>
+          <w:t>通过云计算服务安全评估的云平台_中央网络安全和信息化委员会办公室</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="570A3538" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="200" w:firstLine="360"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:b/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+        <w:t>3、知识产权（软件著作权和发明专利）</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3DA877EA" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="200" w:firstLine="360"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+      </w:pPr>
+      <w:hyperlink r:id="rId16" w:tgtFrame="dkey" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+            <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+            <w:sz w:val="18"/>
+          </w:rPr>
+          <w:t>百度安全验证</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="030D2C4B" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="200" w:firstLine="360"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+        <w:t>直接在搜索框输入&#x201C;友商公司全称&#x201D; → 进入企业详情页 → 下拉找到&#x201C;知识产权&#x201D;板块 → 即可直观看到该公司的【软件著作权】和【专利信息】列表</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2B68FC62" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="160" w:line="276" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="200" w:firstLine="360"/>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:b/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+        <w:t>4、IPv6 Enabled Logo测试认证</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="75A70BD9" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="200" w:firstLine="360"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+          <w:sz w:val="18"/>
+        </w:rPr>
+      </w:pPr>
+      <w:hyperlink r:id="rId17" w:tgtFrame="dkey" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+            <w:rFonts w:ascii="DengXian" w:eastAsia="DengXian" w:hAnsi="DengXian" w:cs="DengXian"/>
+            <w:sz w:val="18"/>
+          </w:rPr>
+          <w:t>认证列表-IPv6 Enabled认证</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="247E8948" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="672"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="256555F7" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="35"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>政策法规解读资料</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3B9FB128" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="672"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:hyperlink r:id="rId18" w:tgtFrame="dlt" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+          </w:rPr>
+          <w:t>https://csig.lexiangla.com/teams/k100048/docs?order=weight,-edited_at&amp;node=3e5c0f6eab1c11ec92db82d62fa8150e&amp;type=all&amp;company_from=csig</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="785C2FDB" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="672"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rStyle w:val="a3"/>
+        </w:rPr>
+        <w:fldChar w:fldCharType="begin"/>
+      <w:instrText>HYPERLINK https://doc.weixin.qq.com/sheet/e3_AZAAGQaYAHMCNAUJ7qfGaSyC6v1cX?scode=AJEAIQdfAAojyLWTca docLink \tdft Doc \tdfe 1 \tdfid i.1970325010981265.1688856094579088_e3.780020091RskM \tdlt inline \tdlf FromPaste \tdtf 1 \l \tdsub docLink \tdkey qiyrna</w:instrText><w:fldChar w:fldCharType="separate"/><w:t>招标投标法律法规&amp;政采法律法规</w:t><w:fldChar w:fldCharType="end"/></w:r>
+      
+      
+      
+      
+      
+      
+      
+    </w:p>
+    <w:p w14:paraId="03A4ED15" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="672"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="6927F04E" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="15"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>当前客户历史同类产品/服务的投标case</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3C3ACA96" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t xml:space="preserve">      关键词检索（客户名、产品名）➡️找到类似case的招标书 ➡️ 确认当前客户对&#x201C;商务资质&#x201D;部分的评分要求</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>（什么时补充？ai找了找不到还是销售建议）</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="367AA5B3" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="1"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>其他补充</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1A338944" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rStyle w:val="a3"/>
+        </w:rPr>
+        <w:fldChar w:fldCharType="begin"/>
+      <w:instrText>HYPERLINK https://doc.weixin.qq.com/sheet/e3_AR0ARgYnABACNPdCwiGGcSM07vLro?scode=AJEAIQdfAAoE6aNIkx docLink \tdft Doc \tdfe 1 \tdfid i.1970325010981265.1688854426240541_e3.768383553bxtz \tdlt inline \tdlf FromPaste \tdtf 1 \l \tdsub docLink \tdkey d4h28p</w:instrText><w:fldChar w:fldCharType="separate"/><w:t>腾讯现有带等级的公司资质</w:t><w:fldChar w:fldCharType="end"/></w:r>
+      
+      
+      
+      
+      
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>：资质检索时候判断资质级别</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4625A2E3" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="2CE6A63F" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pStyle w:val="3"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>最终的</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>输出</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2784992D" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:r>
+        <w:rPr>
+          <w:rStyle w:val="a3"/>
+        </w:rPr>
+        <w:fldChar w:fldCharType="begin"/>
+      <w:instrText>HYPERLINK https://doc.weixin.qq.com/sheet/e3_AZAAGQaYAHMCNfShnLiziSkqTz04B?scode=AJEAIQdfAAoQyHotpc docLink \tdft Doc \tdfe 1 \tdfid i.1970325010981265.1688856094579088_e3.779951110jdS1 \tdlt inline \tdlf FromPaste \tdtf 1 \l \tdsub docLink \tdkey 1xy9u9</w:instrText><w:fldChar w:fldCharType="separate"/><w:t>标前沟通  输出格式</w:t><w:fldChar w:fldCharType="end"/></w:r>
+      
+      
+      
+      
+      
+      
+      
+    </w:p>
+    <w:p w14:paraId="24F52878" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="36"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>资质满足度评估清单（</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>给模板）</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6C1E4441" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="3870CB2B" wp14:editId="5A2EFE78">
+            <wp:extent cx="4410075" cy="4719719"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:docPr id="20" name="picture" descr="descript"/>
+            <wp:cNvGraphicFramePr/>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="21" name="picture" descr="descript"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill rotWithShape="1">
+                    <a:blip r:embed="rId19"/>
+                    <a:stretch/>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="4410075" cy="4719719"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="602D6873" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="37"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:strike/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>商务资质对比表（是否有固定模版？）</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="490CE0EA" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="336"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:noProof/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="57E5373B" wp14:editId="0F84B305">
+            <wp:extent cx="7432907" cy="3675969"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:docPr id="23" name="picture" descr="descript"/>
+            <wp:cNvGraphicFramePr/>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="24" name="picture" descr="descript"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill rotWithShape="1">
+                    <a:blip r:embed="rId20"/>
+                    <a:stretch/>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="7432907" cy="3675969"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="74CEF357" w14:textId="422A99ED" w:rsidR="003F7826" w:rsidRPr="00162E9D" w:rsidRDefault="00000000" w:rsidP="00162E9D">
+      <w:pPr>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:color w:val="FF0000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>其他补充</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="425A3FE0" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="672"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="1B51442D" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="672"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>没有用到的知识：</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:br/>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>1.</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rStyle w:val="a3"/>
+        </w:rPr>
+        <w:fldChar w:fldCharType="begin"/>
+      <w:instrText>HYPERLINK https://doc.weixin.qq.com/sheet/e3_AR0ARgYnABACNPdCwiGGcSM07vLro?scode=AJEAIQdfAAoE6aNIkx docLink \tdft Doc \tdfe 1 \tdfid i.1970325010981265.1688854426240541_e3.768383553bxtz \tdlt inline \tdlf FromPaste \tdtf 1 \l \tdsub docLink \tdkey sh342w</w:instrText><w:fldChar w:fldCharType="separate"/><w:t>腾讯现有带等级的公司资质</w:t><w:fldChar w:fldCharType="end"/></w:r>
+      
+      
+      
+      
+      
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:br/>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑" w:hint="eastAsia"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:t>2.法律法规资料</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+        <w:br/>
+      </w:r>
+      <w:hyperlink r:id="rId21" w:tgtFrame="dlt" w:history="1">
+        <w:r>
+          <w:rPr>
+            <w:rStyle w:val="a3"/>
+          </w:rPr>
+          <w:t>https://csig.lexiangla.com/teams/k100048/docs?order=weight,-edited_at&amp;node=3e5c0f6eab1c11ec92db82d62fa8150e&amp;type=all&amp;company_from=csig</w:t>
+        </w:r>
+      </w:hyperlink>
+    </w:p>
+    <w:p w14:paraId="17B136FC" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="672"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rStyle w:val="a3"/>
+        </w:rPr>
+        <w:fldChar w:fldCharType="begin"/>
+      <w:instrText>HYPERLINK https://doc.weixin.qq.com/sheet/e3_AZAAGQaYAHMCNAUJ7qfGaSyC6v1cX?scode=AJEAIQdfAAojyLWTca docLink \tdft Doc \tdfe 1 \tdfid i.1970325010981265.1688856094579088_e3.780020091RskM \tdlt inline \tdlf FromPaste \tdtf 1 \l \tdsub docLink \tdkey mbzpic</w:instrText><w:fldChar w:fldCharType="separate"/><w:t>招标投标法律法规&amp;政采法律法规</w:t><w:fldChar w:fldCharType="end"/></w:r>
+      
+      
+      
+      
+      
+      
+      
+    </w:p>
+    <w:p w14:paraId="049723B6" w14:textId="77777777" w:rsidR="003F7826" w:rsidRDefault="003F7826">
+      <w:pPr>
+        <w:snapToGrid/>
+        <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="672"/>
+        <w:rPr>
+          <w:rFonts w:ascii="微软雅黑" w:eastAsia="微软雅黑" w:hAnsi="微软雅黑" w:cs="微软雅黑"/>
+          <w:sz w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:sectPr w:rsidR="003F7826">
+      <w:pgSz w:w="11905" w:h="16838"/>
+      <w:pgMar w:top="1361" w:right="1417" w:bottom="1361" w:left="1417" w:header="720" w:footer="720" w:gutter="0"/>
+      <w:cols w:space="720"/>
+    </w:sectPr>
+  </w:body>
+</w:document>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>标前指引工具 · 分析结果</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#fff; --line:#e5e9f0; --text:#1f2733; --sub:#6b7585;
+    --brand:#2b6cf6; --brand-d:#1f54c7; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444;
+    --chip:#eef3ff; --shadow:0 1px 3px rgba(20,30,50,.08),0 8px 24px rgba(20,30,50,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+
+  .top-bar{max-width:100%;padding:16px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:var(--card)}
+  .top-bar h1{font-size:18px;margin:0}
+  .top-bar .badge{font-size:12px;color:var(--brand);background:var(--chip);padding:2px 10px;border-radius:999px}
+  .top-bar .nav-link{margin-left:auto;text-decoration:none;color:var(--sub);font-size:13px;padding:6px 12px;border-radius:8px}
+  .top-bar .nav-link:hover{background:var(--chip);color:var(--brand)}
+
+  .main-container{max-width:1200px;margin:24px auto;padding:0 24px;display:flex;flex-direction:column;gap:24px}
+
+  .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:24px}
+  .card h2{font-size:18px;font-weight:600;margin:0 0 16px;display:flex;align-items:center;gap:8px}
+  .card h3{font-size:16px;font-weight:600;margin:0 0 16px}
+
+  .project-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .info-item{font-size:14px}
+  .info-item .label{color:var(--sub);font-size:12px;margin-bottom:2px}
+  .info-item .value{font-weight:500}
+
+  .stats-inline{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:8px;font-size:14px;font-weight:600}
+  .stats-inline.ok{background:#ecfdf5;color:var(--ok)}
+  .stats-inline.warn{background:#fffbeb;color:var(--warn)}
+  .stats-inline.bad{background:#fef2f2;color:var(--bad)}
+
+  .qual-table{width:100%;border-collapse:collapse;font-size:14px}
+  .qual-table th{text-align:left;padding:12px 16px;background:var(--chip);color:var(--text);font-weight:600;border-bottom:1px solid var(--line)}
+  .qual-table td{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .qual-table tr:last-child td{border-bottom:none}
+  .status-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500}
+  .status-badge.ok{background:#ecfdf5;color:var(--ok)}
+  .status-badge.warn{background:#fffbeb;color:var(--warn)}
+  .status-badge.bad{background:#fef2f2;color:var(--bad)}
+
+  .score-overview{background:var(--bg);border-radius:12px;padding:20px;margin-bottom:20px}
+  .score-overview-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .score-number{font-size:28px;font-weight:700;color:var(--brand)}
+  .score-number span{font-size:16px;color:var(--sub);font-weight:400}
+  .score-bar-wrap{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .score-bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+  .score-bar .fill{height:100%;background:var(--brand);border-radius:4px;transition:.3s}
+  .score-bar-text{font-size:13px;color:var(--sub);white-space:nowrap}
+  .score-summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:16px;font-size:13px;line-height:1.8}
+  .score-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+  .score-table th{text-align:left;padding:10px 14px;background:var(--chip);color:var(--text);font-weight:600;border:1px solid var(--line);font-size:13px}
+  .score-table td{padding:10px 14px;border:1px solid var(--line);font-size:13px;vertical-align:top}
+  .score-table tr:nth-child(even){background:#fafbfc}
+  .score-table .category{background:var(--chip);font-weight:600;color:var(--brand)}
+  .score-notes{margin-top:16px;padding:12px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--sub);line-height:1.8}
+
+  .rival-card{background:var(--bg);border-radius:12px;padding:20px;margin-bottom:16px}
+  .rival-card h4{font-size:15px;font-weight:600;margin:0 0 12px;color:var(--brand)}
+  .rival-table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:8px;overflow:hidden}
+  .rival-table th{text-align:left;padding:10px 16px;background:var(--chip);font-weight:500}
+  .rival-table td{padding:10px 16px;border-bottom:1px solid var(--line)}
+  .rival-table tr:last-child td{border-bottom:none}
+  .advantage-tag{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;background:var(--chip);color:var(--brand);margin-top:10px}
+
+  .summary-section{background:linear-gradient(135deg,rgba(43,108,246,.04),rgba(99,102,241,.04));border:1px solid var(--chip);border-radius:16px;padding:28px}
+  .summary-section h2{font-size:18px;font-weight:700;margin:0 0 20px;color:var(--brand)}
+  .summary-block{margin-bottom:20px}
+  .summary-block:last-child{margin-bottom:0}
+  .summary-block h4{font-size:15px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:6px}
+  .summary-block ul{margin:0;padding-left:18px;font-size:14px;line-height:1.8;color:var(--text)}
+  .summary-block ul li{margin-bottom:4px}
+  .summary-block .highlight{background:var(--chip);color:var(--brand);padding:1px 6px;border-radius:4px;font-weight:500}
+  .suggestion-card{padding:16px;background:var(--card);border-radius:10px;border-left:4px solid var(--brand);margin-top:12px}
+  .suggestion-card .title{font-size:14px;font-weight:600;margin:0 0 6px}
+  .suggestion-card .desc{font-size:13px;color:var(--sub);margin:0;line-height:1.7}
+
+  .action-bar{display:flex;gap:12px;justify-content:center;padding:8px 0 24px}
+  .btn{padding:10px 20px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;border:none}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-d)}
+  .btn-secondary{background:var(--chip);color:var(--brand)}
+  .btn-secondary:hover{background:rgba(43,108,246,.12)}
+
+  .empty-state{text-align:center;padding:40px 20px;color:var(--sub)}
+  .empty-state .icon{font-size:48px;margin-bottom:16px}
+
+  @media(max-width:768px){
+    .project-info{grid-template-columns:1fr}
+    .main-container{padding:0 12px}
+    .card{padding:16px}
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>🏆 标前指引工具 · 分析结果</h1>
+  <span class="badge" id="sceneBadge">场景加载中...</span>
+  <a href="#" class="nav-link" id="backLink">← 返回首页</a>
+</div>
+
+<div class="main-container">
+
+  <!-- ① 项目基本信息 -->
+  <div class="card" id="projectCard">
+    <h2>📋 项目基本信息</h2>
+    <div class="project-info" id="projectInfo"></div>
+  </div>
+
+  <!-- ② 资质满足度评估表 -->
+  <div class="card" id="qualCard">
+    <div id="qualTableWrap"></div>
+  </div>
+
+  <!-- ③ 评分表（有数据才显示） -->
+  <div class="card" id="scoreCard" style="display:none">
+    <div id="scoreOverview"></div>
+    <div id="scoreTableWrap"></div>
+  </div>
+
+  <!-- ④ 友商对比（有数据才显示） -->
+  <div class="card" id="rivalCard" style="display:none">
+    <div id="rivalWrap"></div>
+  </div>
+
+  <!-- ⑤ 分析总结与投标建议（底部） -->
+  <div class="summary-section" id="summarySection">
+    <div id="summaryContent"></div>
+  </div>
+
+  <div class="action-bar">
+    <button class="btn btn-primary" onclick="window.print()">🖨️ 导出报告</button>
+    <button class="btn btn-secondary" onclick="location.href='index_v3.html'">🔄 重新分析</button>
+  </div>
+
+</div>
+
+<script>
+window.onload = function() {
+  loadAnalysisData();
+};
+
+function loadAnalysisData() {
+  var dataStr = localStorage.getItem('bidAnalysisData');
+  if (!dataStr) {
+    alert('未找到分析数据，请返回首页重新填写信息');
+    location.href = 'index_v3.html';
+    return;
+  }
+  try {
+    var data = JSON.parse(dataStr);
+    if (!data.result) throw new Error('数据格式错误：缺少result字段');
+    window._currentScene = data.result.scene || 1;
+
+    renderProjectInfo(data);
+
+    var qualTable = data.result.qualificationTable || [];
+    renderQualificationTable(qualTable);
+
+    if (data.result.scoringTable && data.result.scoringTable.items && data.result.scoringTable.items.length > 0) {
+      document.getElementById('scoreCard').style.display = '';
+      renderScoringTable(data.result.scoringTable);
+    }
+
+    if (data.result.rivalComparison && data.result.rivalComparison.length > 0) {
+      document.getElementById('rivalCard').style.display = '';
+      renderRivalComparison(data.result.rivalComparison);
+    }
+
+    renderSummary(data);
+
+    var sceneDescs = {1:'查找具体资质',2:'查看资质满足度',3:'对比友商'};
+    var sceneDesc = sceneDescs[data.result.scene] || data.result.sceneDesc || '综合评估';
+    document.getElementById('sceneBadge').textContent = '场景' + (data.result.scene || 1) + ' · ' + sceneDesc;
+    document.getElementById('backLink').href = data.returnPage || 'index_v3.html';
+  } catch(e) {
+    console.error('解析分析数据失败:', e);
+    if (confirm('分析数据格式错误，是否清除旧数据并重新分析？')) {
+      localStorage.removeItem('bidAnalysisData');
+      location.href = 'index_v3.html';
+    }
+  }
+}
+
+function renderProjectInfo(data) {
+  var container = document.getElementById('projectInfo');
+  var formData = data.formData || {};
+  var result = data.result || {};
+  var qualTable = result.qualificationTable || [];
+  var totalItems = qualTable.length;
+  var satisfiedCount = 0;
+  for (var i = 0; i < qualTable.length; i++) {
+    if (qualTable[i].status === '满足') satisfiedCount++;
+  }
+  var satisfactionClass = 'ok';
+  if (totalItems > 0) {
+    var rate = satisfiedCount / totalItems;
+    if (rate < 0.6) satisfactionClass = 'bad';
+    else if (rate < 0.8) satisfactionClass = 'warn';
+  }
+  var satisfactionHTML = totalItems > 0
+    ? '<span class="stats-inline ' + satisfactionClass + '">腾讯云 ' + satisfiedCount + '/' + totalItems + ' 项满足</span>'
+    : '暂无数据';
+
+  var rivalsText = '未选择';
+  if (formData.rivals && formData.rivals.length > 0) rivalsText = formData.rivals.join('、');
+
+  container.innerHTML =
+    '<div class="info-item"><div class="label">项目编号</div><div class="value">' + (formData.projectId || '未填写') + '</div></div>' +
+    '<div class="info-item"><div class="label">客户属性</div><div class="value">' + (formData.customerAttr || '未填写') + '</div></div>' +
+    '<div class="info-item"><div class="label">资金来源</div><div class="value">' + (formData.funding || '未填写') + '</div></div>' +
+    '<div class="info-item"><div class="label">供货范围</div><div class="value">' + (formData.scope || '未填写') + '</div></div>' +
+    '<div class="info-item"><div class="label">投标主体</div><div class="value">' + (formData.entity || '未填写') + '</div></div>' +
+    '<div class="info-item"><div class="label">招采模式</div><div class="value">' + (formData.procurementMode || '未填写') + '</div></div>' +
+    '<div class="info-item"><div class="label">对标友商</div><div class="value">' + rivalsText + '</div></div>' +
+    '<div class="info-item"><div class="label">资质满足情况</div><div class="value">' + satisfactionHTML + '</div></div>';
+}
+
+function renderQualificationTable(tableData) {
+  var container = document.getElementById('qualTableWrap');
+  if (!tableData || tableData.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">📄</div><div>暂无资质评估数据</div></div>';
+    return;
+  }
+  var html = '<button class="btn btn-secondary" style="margin-bottom:16px;padding:8px 16px;font-size:13px" onclick="alert(\'演示版：实际应下载Excel文件\')">⬇ 下载满足度评估表（Excel）</button><div style="overflow-x:auto"><table class="qual-table"><thead><tr><th>序号</th><th>招标要求</th><th>要求类型</th><th>命中资质/所需材料</th><th>状态</th><th>判定依据/备注</th></tr></thead><tbody>';
+  for (var i = 0; i < tableData.length; i++) {
+    var item = tableData[i];
+    var statusClass = '';
+    if (item.status === '满足') statusClass = item.sensitive ? 'warn' : 'ok';
+    else statusClass = 'bad';
+    var statusText = (item.status === '满足' && item.sensitive) ? '满足·敏感' : item.status;
+    var bg = item.sensitive ? ' style="background:#fffbeb"' : '';
+    html += '<tr' + bg + '><td>' + item.seq + '</td><td style="max-width:280px;word-break:break-word">' + (item.requirement||'') + '</td><td>' + (item.reqType||'') + '</td><td>' + (item.matchedQual||'') + '</td><td><span class="status-badge ' + statusClass + '">' + statusText + '</span></td><td style="white-space:pre-line;font-size:13px;color:var(--sub)">' + (item.evidence||'') + '</td></tr>';
+  }
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+function renderScoringTable(scoringData) {
+  var overviewEl = document.getElementById('scoreOverview');
+  var tableEl = document.getElementById('scoreTableWrap');
+  var totalScore = scoringData.totalScore || 37;
+  var estimatedScore = scoringData.estimatedScore || 31;
+  var scorePercent = Math.round(estimatedScore / totalScore * 100);
+  var totalItems = scoringData.items.length;
+  var satisfiedItems = 0;
+  var advItems = [];
+  var disadvItems = [];
+  for (var i = 0; i < scoringData.items.length; i++) {
+    if (scoringData.items[i].score > 0) satisfiedItems++;
+    if (scoringData.items[i].score === scoringData.items[i].points && scoringData.items[i].points >= 3) advItems.push(scoringData.items[i].project);
+    if (scoringData.items[i].score < scoringData.items[i].points) disadvItems.push(scoringData.items[i].project);
+  }
+
+  var overviewHTML = '<div class="score-overview"><div class="score-overview-top"><div><div class="score-number">' + estimatedScore + ' <span>/ ' + totalScore + '</span></div><div style="font-size:13px;color:var(--sub)">预计得分 / 满分</div></div><button class="btn btn-secondary" style="padding:8px 16px;font-size:13px" onclick="alert(\'演示版：实际应下载Excel文件\')">⬇ 下载评分表（Excel）</button></div>';
+  overviewHTML += '<div class="score-bar-wrap"><div class="score-bar"><div class="fill" style="width:' + scorePercent + '%"></div></div><div class="score-bar-text">得分率 ' + scorePercent + '%</div></div>';
+  overviewHTML += '<div class="score-summary"><div>✅ 满足：<strong style="color:var(--ok)">' + satisfiedItems + '</strong> / 共 ' + totalItems + ' 项</div><div>❌ 不满足：<strong style="color:var(--bad)">' + (totalItems - satisfiedItems) + '</strong> 项（失分 ' + (totalScore - estimatedScore) + ' 分）</div>';
+  overviewHTML += '<div>💪 关键优势项：' + (advItems.length > 0 ? '<strong style="color:var(--brand)">' + advItems.join('、') + '</strong>' : '无') + '</div>';
+  overviewHTML += '<div>⚠️ 不占优势：' + (disadvItems.length > 0 ? '<strong style="color:var(--warn)">' + disadvItems.join('、') + '</strong>' : '无') + '</div></div></div>';
+  overviewEl.innerHTML = overviewHTML;
+
+  var tableHTML = '<div style="overflow-x:auto"><table class="score-table"><thead><tr><th>资质类型</th><th>评分项目</th><th>评分标准</th><th>分值</th><th>腾讯云</th></tr></thead><tbody>';
+  var currentCategory = '';
+  for (var j = 0; j < scoringData.items.length; j++) {
+    var item = scoringData.items[j];
+    if (item.category !== currentCategory) {
+      currentCategory = item.category;
+      var rowspan = 0;
+      for (var k = 0; k < scoringData.items.length; k++) {
+        if (scoringData.items[k].category === currentCategory) rowspan++;
+      }
+      var noteHTML = item.note ? '<div style="font-size:11px;color:var(--sub);margin-top:4px">' + item.note + '</div>' : '';
+      tableHTML += '<tr><td class="category" rowspan="' + rowspan + '">' + currentCategory + '</td><td>' + item.project + '</td><td style="font-size:12px;line-height:1.6">' + item.standard.replace(/\n/g,'<br>') + '</td><td>' + item.points + '</td><td><span class="status-badge ' + (item.score > 0 ? 'ok' : 'bad') + '">' + item.score + '/' + item.points + '</span>' + noteHTML + '</td></tr>';
+    } else {
+      var noteHTML2 = item.note ? '<div style="font-size:11px;color:var(--sub);margin-top:4px">' + item.note + '</div>' : '';
+      tableHTML += '<tr><td>' + item.project + '</td><td style="font-size:12px;line-height:1.6">' + item.standard.replace(/\n/g,'<br>') + '</td><td>' + item.points + '</td><td><span class="status-badge ' + (item.score > 0 ? 'ok' : 'bad') + '">' + item.score + '/' + item.points + '</span>' + noteHTML2 + '</td></tr>';
+    }
+  }
+  tableHTML += '<tr style="font-weight:600;background:var(--chip)"><td colspan="3" style="text-align:right">总分</td><td>' + totalScore + '</td><td>' + estimatedScore + '</td></tr></tbody></table></div>';
+  tableHTML += '<div class="score-notes"><div style="font-weight:600;margin-bottom:8px">说明：</div><div>• 资质项按腾讯云/友商资质库自动命中判分</div><div>• 市场份额、案例、人员等项为头部能力估算，正式投标需附材料人工核定</div><div style="margin-top:8px;color:var(--warn)">⚠ 本结果由原型 mock 数据与规则演示生成，正式版由 Spring Boot 后端 + 真实资质库驱动。</div></div>';
+  tableEl.innerHTML = tableHTML;
+}
+
+function renderRivalComparison(rivalList) {
+  var container = document.getElementById('rivalWrap');
+  var html = '';
+  for (var i = 0; i < rivalList.length; i++) {
+    var rival = rivalList[i];
+    html += '<div class="rival-card"><h4>腾讯云 vs ' + rival.rival + '</h4><table class="rival-table"><thead><tr><th>资质项</th><th>腾讯云</th><th>' + rival.rival + '</th></tr></thead><tbody>';
+    for (var j = 0; j < rival.qualifications.length; j++) {
+      var q = rival.qualifications[j];
+      var ourClass = q.our === '满足' ? 'ok' : (q.our === '部分满足' ? 'warn' : 'bad');
+      var rivalClass = q.rival === '满足' ? 'ok' : (q.rival === '部分满足' ? 'warn' : 'bad');
+      html += '<tr><td>' + q.name + '</td><td><span class="status-badge ' + ourClass + '">' + q.our + '</span></td><td><span class="status-badge ' + rivalClass + '">' + q.rival + '</span></td></tr>';
+    }
+    html += '</tbody></table><span class="advantage-tag">💡 优势分析：' + (rival.advantage || '') + '</span></div>';
+  }
+  container.innerHTML = html;
+}
+
+function renderSummary(data) {
+  var container = document.getElementById('summaryContent');
+  var formData = data.formData || {};
+  var result = data.result || {};
+  var qualTable = result.qualificationTable || [];
+  var qualCount = qualTable.length;
+  var okCount = 0;
+  for (var i = 0; i < qualTable.length; i++) {
+    if (qualTable[i].status === '满足') okCount++;
+  }
+  var failItems = [];
+  for (var j = 0; j < qualTable.length; j++) {
+    if (qualTable[j].status !== '满足') failItems.push(qualTable[j]);
+  }
+  var matchRate = qualCount > 0 ? Math.round(okCount / qualCount * 100) : 0;
+
+  var advantages = [];
+  for (var k = 0; k < qualTable.length; k++) {
+    if (qualTable[k].status === '满足' && !qualTable[k].sensitive) {
+      advantages.push(qualTable[k].matchedQual);
+    }
+  }
+
+  var suggestionsHTML = '';
+  if (failItems.length === 0) {
+    suggestionsHTML = '<p style="font-size:14px;color:var(--sub)">所有资质项均满足，无需特别应对。</p>';
+  } else {
+    suggestionsHTML = '';
+    for (var m = 0; m < failItems.length; m++) {
+      var item = failItems[m];
+      var suggestion = '';
+      if (item.evidence && item.evidence.indexOf('库里没有') >= 0) {
+        suggestion = '「' + (item.matchedQual||item.requirement.slice(0,20)) + '」— 资质库未收录，建议补充该资质到资质库，或准备相关证明材料人工说明。';
+      } else if (item.evidence && item.evidence.indexOf('业绩') >= 0) {
+        suggestion = '「业绩案例」— 缺案例数据，建议整理腾讯云同行业类似规模的项目案例，重点突出与招标要求匹配的点。';
+      } else if (item.evidence && item.evidence.indexOf('产品') >= 0) {
+        suggestion = '「技术参数」— 涉及产品规格，建议联合产品团队出具技术参数响应表，逐条对标招标要求。';
+      } else {
+        suggestion = '「' + item.requirement.slice(0,30) + '」— 建议准备补充说明材料，或申请偏离说明。';
+      }
+      suggestionsHTML += '<div class="suggestion-card"><div class="title">建议 ' + (m+1) + '</div><div class="desc">' + suggestion + '</div></div>';
+    }
+  }
+
+  var strategy = '';
+  if (matchRate >= 80) {
+    strategy = '资质满足情况良好，建议重点突出我方优势项，在技术方案中强化差异化竞争力（如微信生态、AI能力），报价策略可采用稳健路线。';
+  } else if (matchRate >= 60) {
+    strategy = '资质基本满足，但部分项需要补充材料。建议：1）提前准备不满足项的补充说明或偏离申请；2）在优势项中重点发力，拉开与友商差距；3）联合生态伙伴弥补资质短板。';
+  } else {
+    strategy = '资质满足情况不理想。建议：1）与招标方沟通，争取对部分资质要求做合理性说明或放宽；2）考虑联合投标，引入满足资质的合作伙伴；3）重点准备技术方案，用技术优势弥补资质短板。';
+  }
+
+  var rivalStrategy = '';
+  if (result.rivalComparison && result.rivalComparison.length > 0) {
+    var rivalNames = [];
+    for (var n = 0; n < result.rivalComparison.length; n++) rivalNames.push(result.rivalComparison[n].rival);
+    rivalStrategy = '<div class="suggestion-card" style="border-left-color:var(--warn)"><div class="desc" style="font-size:14px">本次对标友商：' + rivalNames.join('、') + '。建议仔细研究友商投标文件模板和过往中标案例，找出其优势项和我方可以差异化的切入点。</div></div>';
+  }
+
+  var advHTML = '';
+  if (advantages.length > 0) {
+    advHTML = '<ul>';
+    for (var p = 0; p < advantages.length; p++) {
+      advHTML += '<li>' + advantages[p] + '</li>';
+    }
+    advHTML += '</ul>';
+  } else {
+    advHTML = '<p style="font-size:14px;color:var(--sub)">暂无明确优势项，建议全面梳理我方资质与友商差异。</p>';
+  }
+
+  container.innerHTML =
+    '<div class="summary-block"><h4>✅ 我方优势</h4>' + advHTML + '</div>' +
+    '<div class="summary-block"><h4>📝 招标书应对建议</h4>' + suggestionsHTML + '</div>' +
+    '<div class="summary-block"><h4>🎯 投标策略建议</h4><div class="suggestion-card"><div class="desc" style="font-size:14px">' + strategy + '</div></div>' + rivalStrategy + '</div>';
+}
+</script>
+
+</body>
+</html>

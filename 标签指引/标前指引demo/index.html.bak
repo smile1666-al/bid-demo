@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>标前指引工具 · 原型 Demo</title>
+<script src="./xlsx.full.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#fff; --line:#e5e9f0; --text:#1f2733; --sub:#6b7585;
+    --brand:#2b6cf6; --brand-d:#1f54c7; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444;
+    --chip:#eef3ff; --shadow:0 1px 3px rgba(20,30,50,.08),0 8px 24px rgba(20,30,50,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  
+  /* 顶部导航 */
+  .top-bar{max-width:1080px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:12px}
+  .top-bar h1{font-size:18px;margin:0}
+  .top-bar .badge{font-size:12px;color:var(--brand);background:var(--chip);padding:2px 10px;border-radius:999px}
+  .top-bar .nav-link{margin-left:auto;text-decoration:none;color:var(--sub);font-size:13px;padding:6px 12px;border-radius:8px}
+  .top-bar .nav-link:hover{background:var(--chip);color:var(--brand)}
+  
+  .app{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+  
+  /* ========== 页面1：输入页 ========== */
+  #page-input{display:block}
+  #page-result{display:none}
+  
+  /* 欢迎区 */
+  .welcome{text-align:center;padding:40px 20px 30px}
+  .welcome h2{font-size:28px;margin:0 0 10px;color:var(--text)}
+  .welcome p{font-size:15px;color:var(--sub);margin:0 0 30px;max-width:600px;margin-left:auto;margin-right:auto}
+  
+  /* 输入卡片 */
+  .input-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px;margin-bottom:20px}
+  .input-card h3{font-size:16px;margin:0 0 6px}
+  .input-card .hint{color:var(--sub);font-size:13px;margin:0 0 16px}
+  
+  /* 文件上传区 */
+  .upload-zone{border:2px dashed var(--line);border-radius:12px;padding:32px 20px;text-align:center;background:#fcfdff;cursor:pointer;transition:.15s;position:relative}
+  .upload-zone:hover{border-color:var(--brand);background:#f7faff}
+  .upload-zone.dragover{border-color:var(--brand);background:var(--chip);box-shadow:0 0 0 4px rgba(43,108,246,.1)}
+  .upload-zone .icon{font-size:36px;margin-bottom:8px}
+  .upload-zone .title{font-size:15px;font-weight:600;color:var(--text)}
+  .upload-zone .title b{color:var(--brand)}
+  .upload-zone .desc{font-size:12px;color:var(--sub);margin-top:6px}
+  .upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+  
+  .file-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .file-item{display:inline-flex;align-items:center;gap:6px;font-size:12px;background:var(--chip);color:var(--brand);padding:5px 10px;border-radius:8px}
+  .file-item .remove{cursor:pointer;color:var(--sub);font-size:14px}
+  .file-item .remove:hover{color:var(--bad)}
+  
+  /* 文字输入区 */
+  .text-input-wrap{margin-top:16px}
+  .text-input-wrap textarea{width:100%;font:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fcfdff;outline:none;color:var(--text);resize:vertical;min-height:120px;font-size:14px}
+  .text-input-wrap textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(43,108,246,.1)}
+  .text-input-wrap textarea::placeholder{color:var(--sub)}
+  
+  /* 示例提示 */
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .example-chip{padding:6px 12px;background:#f1f4f9;border-radius:999px;font-size:12px;color:var(--sub);cursor:pointer;transition:.1s}
+  .example-chip:hover{background:var(--chip);color:var(--brand)}
+  
+  /* 提交按钮 */
+  .submit-bar{display:flex;justify-content:center;gap:12px;margin-top:24px;padding-bottom:20px}
+  .submit-btn{font:inherit;font-size:15px;font-weight:600;padding:14px 48px;border-radius:12px;border:none;background:var(--brand);color:#fff;cursor:pointer;transition:.1s;box-shadow:0 4px 12px rgba(43,108,246,.3)}
+  .submit-btn:hover{background:var(--brand-d);transform:translateY(-1px);box-shadow:0 6px 16px rgba(43,108,246,.35)}
+  .submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  
+  /* ========== AI 分析状态 ========== */
+  .ai-analyzing{display:none;text-align:center;padding:40px 20px}
+  .ai-analyzing .spinner{width:40px;height:40px;border:3px solid #e3e9f3;border-top-color:var(--brand);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 16px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ai-analyzing .title{font-size:16px;font-weight:600;color:var(--text)}
+  .ai-analyzing .desc{font-size:13px;color:var(--sub);margin-top:6px}
+  
+  .ai-progress{margin-top:20px;text-align:left;max-width:400px;margin-left:auto;margin-right:auto}
+  .ai-progress .step{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px;color:var(--sub)}
+  .ai-progress .step.done{color:var(--ok)}
+  .ai-progress .step.active{color:var(--brand)}
+  .ai-progress .step .icon{width:20px;text-align:center}
+  
+  /* ========== AI 引导澄清区 ========== */
+  .ai-guidance{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px;margin-top:20px}
+  .ai-guidance .ai-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .ai-guidance .ai-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--brand),#6366f1);display:grid;place-items:center;color:#fff;font-size:14px}
+  .ai-guidance .ai-title{font-size:16px;font-weight:600}
+  
+  .ai-understanding{background:#f7faff;border:1px solid #d7e3ff;border-radius:12px;padding:16px;margin-bottom:16px}
+  .ai-understanding h4{font-size:14px;font-weight:600;color:var(--brand);margin:0 0 10px}
+  .ai-understanding .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ai-understanding .info-item{display:flex;align-items:flex-start;gap:6px;font-size:13px}
+  .ai-understanding .info-item .label{color:var(--sub);white-space:nowrap}
+  .ai-understanding .info-item .value{font-weight:500;color:var(--text)}
+  .ai-understanding .info-item .value.editable{border-bottom:1px dashed var(--brand);cursor:pointer;position:relative}
+  .ai-understanding .info-item .value.editable:hover{color:var(--brand)}
+  
+  .ai-missing{background:#fff9f0;border:1px solid #ffe2bf;border-radius:12px;padding:16px;margin-bottom:16px}
+  .ai-missing h4{font-size:14px;font-weight:600;color:#b9770a;margin:0 0 10px}
+  .ai-missing .missing-item{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px dashed #ffe2bf;font-size:13px}
+  .ai-missing .missing-item:last-child{border-bottom:none}
+  .ai-missing .missing-item .icon{color:#b9770a;margin-top:2px}
+  .ai-missing .missing-item .content{flex:1}
+  .ai-missing .missing-item .content .question{font-weight:500;color:var(--text)}
+  .ai-missing .missing-item .content .hint{font-size:12px;color:var(--sub);margin-top:2px}
+  .ai-missing .missing-item input,.ai-missing .missing-item select{margin-top:6px;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:300px}
+  
+  .ai-actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .ai-actions .left{display:flex;gap:8px}
+  .ai-actions .right{display:flex;gap:8px}
+  
+  /* ========== 页面2：结果页 ========== */
+  #page-result .result-header{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px;margin-bottom:20px}
+  #page-result .conclusion-banner{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  #page-result .conclusion-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px}
+  #page-result .conclusion-icon.ok{background:#e7f8f1;color:var(--ok)}
+  #page-result .conclusion-icon.warn{background:#fff5e6;color:var(--warn)}
+  #page-result .conclusion-icon.bad{background:#fdecec;color:var(--bad)}
+  #page-result .conclusion-text h2{font-size:20px;margin:0 0 4px}
+  #page-result .conclusion-text p{font-size:13px;color:var(--sub);margin:0}
+  #page-result .stats{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+  #page-result .stat{text-align:center;padding:0 16px}
+  #page-result .stat .num{font-size:24px;font-weight:700}
+  #page-result .stat .label{font-size:12px;color:var(--sub)}
+  
+  /* Tab 切换 */
+  .result-tabs{display:flex;gap:4px;background:#f1f4f9;padding:4px;border-radius:12px;margin-bottom:20px;overflow-x:auto}
+  .result-tab{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:500;color:var(--sub);cursor:pointer;white-space:nowrap;transition:.1s;border:none;background:none}
+  .result-tab:hover{color:var(--text);background:rgba(255,255,255,.5)}
+  .result-tab.active{background:var(--card);color:var(--brand);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  
+  .result-panel{display:none}
+  .result-panel.active{display:block}
+  
+  /* 结果表格 */
+  .result-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .result-table th{background:#f4f7fc;color:var(--sub);font-weight:600;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px}
+  .result-table td{padding:10px 14px;border-bottom:1px solid #eef1f6;vertical-align:top}
+  .result-table tr:last-child td{border-bottom:none}
+  .result-table tr:hover{background:#fafbfd}
+  
+  .st{font-size:12px;font-weight:600;padding:2px 9px;border-radius:7px;white-space:nowrap;display:inline-block}
+  .st.ok{background:#e7f8f1;color:var(--ok)}
+  .st.warn{background:#fff5e6;color:#b9770a}
+  .st.bad{background:#fdecec;color:var(--bad)}
+  .st.info{background:#eef2fb;color:#3a5bbf}
+  
+  /* 优势/短板卡片 */
+  .advantage-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .adv-card{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .adv-card .card-header{padding:10px 14px;font-size:13px;font-weight:600}
+  .adv-card.adv .card-header{background:#e7f8f1;color:var(--ok)}
+  .adv-card.short .card-header{background:#fdecec;color:var(--bad)}
+  .adv-card .card-body{padding:10px 14px;font-size:13px;line-height:1.6}
+  
+  /* 底部操作 */
+  .result-actions{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .result-actions .left{display:flex;gap:8px}
+  
+  button.btn{font:inherit;font-weight:600;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--text);font-size:13px;transition:.1s}
+  button.btn:hover{background:#f3f6fc}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  button.primary:hover{background:var(--brand-d)}
+  button.ghost{color:var(--sub);background:none;border:none;cursor:pointer;font:inherit;font-size:13px;padding:8px 12px;border-radius:8px}
+  button.ghost:hover{background:var(--chip);color:var(--brand)}
+  
+  /* 响应式 */
+  @media(max-width:720px){
+    .ai-understanding .info-grid{grid-template-columns:1fr}
+    .advantage-cards{grid-template-columns:1fr}
+    #page-result .stats{margin-left:0;width:100%}
+    .welcome h2{font-size:22px}
+  }
+  
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="top-bar">
+  <h1>🏆 标前指引工具</h1>
+  <span class="badge">原型 Demo · Mock 数据</span>
+  <a href="admin.html" class="nav-link">⚙ 数据后台</a>
+</div>
+
+<div class="app">
+
+<!-- ========== 页面1：输入页 ========== -->
+<div id="page-input">
+
+  <!-- 欢迎区 -->
+  <div class="welcome">
+    <h2>上传招标文件，或描述你的需求</h2>
+    <p>我来帮你理解需求、自动匹配场景，并给出资质评估结果</p>
+  </div>
+
+  <!-- 文件上传 -->
+  <div class="input-card">
+    <h3>📎 上传文件</h3>
+    <p class="hint">支持 PDF、Word(.doc/.docx)、Excel(.xls/.xlsx)、图片(JPG/PNG)，可多选</p>
+    <div class="upload-zone" id="uploadZone">
+      <div class="icon">📄</div>
+      <div class="title">点击上传，或<strong>拖拽文件到这里</strong></div>
+      <div class="desc">系统将自动解析文件内容，提取招标要求和资质清单</div>
+      <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.png,.jpg,.jpeg" />
+    </div>
+    <div class="file-list" id="fileList"></div>
+  </div>
+
+  <!-- 文字输入 -->
+  <div class="input-card">
+    <h3>💬 描述你的需求</h3>
+    <p class="hint">可以用自然语言描述项目情况，比如客户名称、项目类型、友商信息等</p>
+    <div class="text-input-wrap">
+      <textarea id="textInput" placeholder="例如：&#10;我在准备一个政府云项目投标，客户是XX省财政厅，需要核对腾讯云资质是否满足招标要求。友商可能有阿里云和华为云。&#10;&#10;或者：&#10;评分表还没定，我想看看腾讯云有哪些优势资质可以写进去加分。"></textarea>
+    </div>
+    <div class="examples">
+      <span class="example-chip" onclick="fillExample(1)">政府云项目，需核对资质</span>
+      <span class="example-chip" onclick="fillExample(2)">评分表可改，找加分点</span>
+      <span class="example-chip" onclick="fillExample(3)">已定评分表，对比友商</span>
+    </div>
+  </div>
+
+  <!-- 提交按钮 -->
+  <div class="submit-bar">
+    <button class="submit-btn" id="submitBtn" onclick="submitInput()">发送分析</button>
+  </div>
+
+  <!-- AI 分析状态 -->
+  <div class="ai-analyzing" id="aiAnalyzing">
+    <div class="spinner"></div>
+    <div class="title">AI 正在理解你的需求...</div>
+    <div class="desc">解析文件 → 提取信息 → 判断场景</div>
+    <div class="ai-progress" id="aiProgress"></div>
+  </div>
+
+  <!-- AI 引导澄清 -->
+  <div class="ai-guidance" id="aiGuidance">
+    <div class="ai-header">
+      <div class="ai-avatar">🤖</div>
+      <div class="ai-title">我已理解你的需求，请确认并补充：</div>
+    </div>
+    
+    <!-- 检测到的场景 -->
+    <div id="detectedScenes" style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px">
+      <b>🎯 我将为你：</b> <span id="sceneText"></span>
+    </div>
+    
+    <!-- 已理解的信息 -->
+    <div class="ai-understanding" id="aiUnderstanding">
+      <h4>✅ 我已识别出以下信息（可点击修改）</h4>
+      <div class="info-grid" id="infoGrid"></div>
+    </div>
+    
+    <!-- 缺失信息引导 -->
+    <div class="ai-missing" id="aiMissing">
+      <h4>❓ 还需要你确认/补充：</h4>
+      <div id="missingList"></div>
+    </div>
+    
+    <!-- 操作按钮 -->
+    <div class="ai-actions">
+      <div class="left">
+        <button class="ghost" onclick="addMoreInfo()">+ 补充说明</button>
+      </div>
+      <div class="right">
+        <button class="btn" onclick="skipGuidance()">跳过，直接分析</button>
+        <button class="btn primary" onclick="startAnalysis()">确认无误，开始分析</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== 页面2：结果页 ========== -->
+<div id="page-result">
+
+  <div class="result-header">
+    <div class="conclusion-banner">
+      <div class="conclusion-icon ok" id="conclusionIcon">✅</div>
+      <div class="conclusion-text">
+        <h2 id="conclusionTitle">腾讯云资质满足要求</h2>
+        <p id="conclusionDesc">已核对 12 项资质要求，满足 10 项，缺失 2 项</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num ok" id="statOk">10</div>
+          <div class="label">满足</div>
+        </div>
+        <div class="stat">
+          <div class="num warn" id="statWarn">2</div>
+          <div class="label">临期/待确认</div>
+        </div>
+        <div class="stat">
+          <div class="num bad" id="statBad">0</div>
+          <div class="label">缺失</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 切换 -->
+  <div class="result-tabs" id="resultTabs"></div>
+
+  <!-- 面板：资质满足度 -->
+  <div class="result-panel active" id="panel-meet">
+    <div class="input-card">
+      <h3>📋 资质满足度评估表</h3>
+      <p class="hint">逐项核对招标要求与腾讯云资质匹配情况</p>
+      <table class="result-table" id="meetTable">
+        <thead>
+          <tr>
+            <th>资质名称</th>
+            <th>招标要求</th>
+            <th>腾讯云</th>
+            <th>状态</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody id="meetBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 面板：友商对比 -->
+  <div class="result-panel" id="panel-compare">
+    <div class="input-card">
+      <h3>⚖️ 友商对比</h3>
+      <p class="hint" id="compareHint">腾讯云 vs 友商资质对比</p>
+      
+      <div class="advantage-cards" id="advantageCards"></div>
+      
+      <table class="result-table" id="compareTable">
+        <thead>
+          <tr>
+            <th>资质名称</th>
+            <th>腾讯云</th>
+            <th id="rival1Name">友商A</th>
+            <th id="rival2Name">友商B</th>
+            <th>优势/短板</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 面板：加分建议 -->
+  <div class="result-panel" id="panel-suggest">
+    <div class="input-card">
+      <h3>💡 加分建议</h3>
+      <p class="hint">腾讯云优势资质，建议写入评分表</p>
+      <table class="result-table" id="suggestTable">
+        <thead>
+          <tr>
+            <th>优势资质</th>
+            <th>竞争价值</th>
+            <th>建议评分标准</th>
+            <th>话术建议</th>
+          </tr>
+        </thead>
+        <tbody id="suggestBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 底部操作 -->
+  <div class="result-actions">
+    <div class="left">
+      <button class="btn" onclick="exportResult()">📥 导出报告</button>
+      <button class="btn" onclick="shareResult()">🔗 分享</button>
+    </div>
+    <div class="right">
+      <button class="ghost" onclick="backToInput()">← 重新评估</button>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+/* ============ Mock 数据 ============ */
+const MOCK_DATA = {
+  // 场景一：资质满足度
+  scene1: {
+    conclusion: {title:"腾讯云资质基本满足要求", desc:"已核对 12 项资质要求，满足 10 项，临期 1 项，缺失 1 项", icon:"warn"},
+    items: [
+      {name:"ISO27001信息安全管理体系认证", req:"具有ISO27001认证", status:"ok", value:"满足，有效期至2027-03", note:""},
+      {name:"等保三级备案证明", req:"具有等保三级及以上", status:"ok", value:"满足，三级，有效期至2026-08", note:""},
+      {name:"可信云服务认证", req:"具有可信云服务认证", status:"warn", value:"满足，有效期至2026-06-20（临期）", note:"建议续期"},
+      {name:"ITSS云服务一级", req:"具有ITSS云服务一级", status:"ok", value:"满足，一级", note:""},
+      {name:"CMMI 5级", req:"具有CMMI 5级", status:"ok", value:"满足，L5", note:""},
+      {name:"注册资本", req:"注册资本不低于5000万元", status:"bad", value:"不满足（政府敏感资质，已剔除）", note:"政府+财政资金场景，该资质涉及注册资金要求，不适用于政府采购"},
+      {name:"近三年财务审计报告", req:"提供近三年审计报告", status:"ok", value:"满足", note:""},
+      {name:"依法缴纳税收证明", req:"近6个月纳税证明", status:"ok", value:"满足", note:""},
+      {name:"信用中国查询", req:"无失信记录", status:"ok", value:"满足", note:""},
+      {name:"云平台原厂授权", req:"提供原厂授权函", status:"ok", value:"满足", note:""},
+      {name:"金融行业案例", req:"2022年至今至少2个金融云项目案例", status:"ok", value:"满足，共5个案例", note:""},
+      {name:"CS资质", req:"CS资质不低于3级", status:"ok", value:"满足，CS4级", note:""},
+    ]
+  },
+  // 场景二：友商对比
+  scene2: {
+    rivals: ["阿里云", "华为云"],
+    items: [
+      {name:"ISO27001信息安全管理体系认证", tcloud:"满足", rivalStatus:[{name:"阿里云",status:"ok",value:"满足"},{name:"华为云",status:"ok",value:"满足"}]},
+      {name:"等保三级备案证明", tcloud:"满足（三级）", rivalStatus:[{name:"阿里云",status:"ok",value:"满足"},{name:"华为云",status:"ok",value:"满足"}]},
+      {name:"可信云服务认证", tcloud:"满足（金牌）", rivalStatus:[{name:"阿里云",status:"ok",value:"满足"},{name:"华为云",status:"ok",value:"满足"}]},
+      {name:"ITSS云服务一级", tcloud:"满足（一级）", rivalStatus:[{name:"阿里云",status:"ok",value:"满足"},{name:"华为云",status:"warn",value:"二级"}]},
+      {name:"CMMI 5级", tcloud:"满足（L5）", rivalStatus:[{name:"阿里云",status:"ok",value:"满足"},{name:"华为云",status:"ok",value:"满足"}]},
+      {name:"金融行业案例数量", tcloud:"5个（六大行3个）", rivalStatus:[{name:"阿里云",status:"ok",value:"8个（六大行5个）"},{name:"华为云",status:"warn",value:"3个"}]},
+    ],
+    advItems: [
+      {text:"ITSS云服务一级认证（华为云为二级，腾讯云等级更高）"},
+      {text:"等保三级备案证明有效期更长（至2026-08 vs 华为云至2026-03）"},
+    ],
+    shortItems: [
+      {text:"华为云在政务云市场占有率更高（需补充差异化优势）"},
+      {text:"阿里云金融行业案例数量更多（5个 vs 8个）"},
+    ]
+  },
+  // 场景三：加分建议
+  scene3: {
+    suggestions: [
+      {name:"可信云服务认证（一云多芯）", value:"高", standard:"所投云平台通过可信云一云多芯评估，得4分", speech:"腾讯云首家通过可信云一云多芯系统稳定性度量评估"},
+      {name:"ITSS云服务一级", value:"高", standard:"云厂商通过ITSS云服务一级认证，得2分", speech:"腾讯云拥有ITSS云服务一级认证，为最高等级"},
+      {name:"金融行业案例（六大行）", value:"中", standard:"六大行案例每个加2分，最多6分", speech:"腾讯云服务3家六大行，含XX银行核心系统"},
+      {name:"等保四级备案证明", value:"高", standard:"具有等保四级备案，加3分（差异化优势）", speech:"腾讯云是唯一具有等保四级备案的云厂商"},
+    ]
+  }
+};
+
+/* ============ 全局状态 ============ */
+let state = {
+  files: [],
+  text: "",
+  understanding: {},
+  missing: [],
+  detectedScenes: [],
+  analysisResult: null
+};
+
+/* ============ 文件上传 ============ */
+const uploadZone = document.getElementById('uploadZone');
+const fileInput = document.getElementById('fileInput');
+const fileList = document.getElementById('fileList');
+
+// 拖拽事件
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadZone.classList.remove('dragover');
+  handleFiles(e.dataTransfer.files);
+});
+
+fileInput.addEventListener('change', e => {
+  handleFiles(e.target.files);
+  fileInput.value = '';
+});
+
+function handleFiles(files) {
+  for (const file of files) {
+    if (state.files.length >= 5) { alert('最多上传5个文件'); break; }
+    state.files.push(file);
+  }
+  renderFileList();
+}
+
+function renderFileList() {
+  fileList.innerHTML = state.files.map((f, i) => 
+    `<div class="file-item">
+      <span>📄 ${f.name}</span>
+      <span class="remove" onclick="removeFile(${i})">✕</span>
+    </div>`
+  ).join('');
+}
+
+function removeFile(index) {
+  state.files.splice(index, 1);
+  renderFileList();
+}
+
+/* ============ 文字输入 ============ */
+const textInput = document.getElementById('textInput');
+
+textInput.addEventListener('input', () => {
+  state.text = textInput.value;
+});
+
+function fillExample(type) {
+  const examples = {
+    1: "我在准备一个政府云项目投标，客户是XX省财政厅，资金来源是财政资金。需要核对腾讯云资质是否满足招标要求。友商可能有阿里云和华为云。评分表已经定死了，不能改。",
+    2: "我们在做一个政务云项目，评分表还没定。我想看看腾讯云有哪些优势资质可以写进评分表加分。客户是市政府，资金是财政资金。友商主要是天翼云和华为云。",
+    3: "已拿到评分表，需要对比腾讯云和友商（阿里云、华为云）的资质情况。客户是XX银行，项目是金融云。评分表不能改了，看看我们在哪些方面有优势，哪些方面有短板。"
+  };
+  textInput.value = examples[type];
+  state.text = examples[type];
+}
+
+/* ============ 提交输入 ============ */
+function submitInput() {
+  if (state.files.length === 0 && !state.text.trim()) {
+    alert('请上传文件或描述你的需求');
+    return;
+  }
+  
+  // 显示 AI 分析状态
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('aiAnalyzing').style.display = 'block';
+  
+  // 模拟 AI 分析进度
+  simulateAIAnalysis();
+}
+
+function simulateAIAnalysis() {
+  const progress = document.getElementById('aiProgress');
+  const steps = [
+    {icon:"📄", text:"解析文件内容...", delay:800},
+    {icon:"🔍", text:"提取招标要求和资质清单...", delay:1200},
+    {icon:"🤖", text:"理解项目背景和客户需求...", delay:1000},
+    {icon:"🎯", text:"判断适用场景...", delay:800},
+    {icon:"✅", text:"分析完成", delay:500},
+  ];
+  
+  let html = '';
+  progress.innerHTML = '';
+  
+  steps.forEach((step, i) => {
+    setTimeout(() => {
+      const done = i < steps.length - 1 ? 'done' : 'active';
+      const icon = i < steps.length - 1 ? '✅' : step.icon;
+      html += `<div class="step ${done}"><span class="icon">${icon}</span> ${step.text}</div>`;
+      progress.innerHTML = html;
+      
+      if (i === steps.length - 1) {
+        // 分析完成，显示引导澄清
+        setTimeout(() => showGuidance(), 300);
+      }
+    }, step.delay * (i + 1));
+  });
+}
+
+/* ============ AI 引导澄清 ============ */
+function showGuidance() {
+  document.getElementById('aiAnalyzing').style.display = 'none';
+  document.getElementById('aiGuidance').style.display = 'block';
+  
+  // 模拟 AI 理解结果
+  const understanding = analyzeInput(state.text, state.files);
+  state.understanding = understanding;
+  
+  // 显示检测到的场景
+  const sceneTexts = {
+    1: "核对腾讯云资质是否满足要求",
+    2: "对比友商资质情况",
+    3: "找出腾讯云优势资质，建议写入评分表"
+  };
+  const sceneText = understanding.scenes.map(s => sceneTexts[s]).join("，并");
+  document.getElementById('sceneText').textContent = sceneText;
+  
+  // 渲染已理解的信息
+  renderUnderstanding(understanding);
+  
+  // 渲染缺失信息
+  renderMissing(understanding);
+}
+
+function analyzeInput(text, files) {
+  // 简化版的 AI 理解模拟
+  const result = {
+    customer: "",
+    customerType: "",
+    funding: "",
+    hasScoreTable: null,
+    scoreTableEditable: null,
+    rivals: [],
+    scope: "",
+    reqText: "",
+    scenes: []
+  };
+  
+  // 从文本中提取信息（简化模拟）
+  if (text.includes('省财政厅') || text.includes('政府') || text.includes('政务')) {
+    result.customer = 'XX省财政厅';
+    result.customerType = '政府';
+    result.funding = '财政资金';
+  }
+  if (text.includes('银行') || text.includes('金融')) {
+    result.customer = result.customer || 'XX银行';
+    result.customerType = '央企国企';
+    result.funding = '自有资金';
+  }
+  if (text.includes('阿里云')) result.rivals.push('阿里云');
+  if (text.includes('华为云')) result.rivals.push('华为云');
+  if (text.includes('天翼云')) result.rivals.push('天翼云');
+  
+  if (text.includes('评分表还没定') || text.includes('可改') || text.includes('找加分') || text.includes('优势资质')) {
+    result.hasScoreTable = false;
+    result.scoreTableEditable = true;
+    result.scenes.push(3);
+  } 
+  if (text.includes('评分表') || text.includes('招标要求') || text.includes('核对') || text.includes('满足')) {
+    result.hasScoreTable = true;
+    result.scoreTableEditable = false;
+    if (!result.scenes.includes(1)) result.scenes.push(1);
+  }
+  
+  if (text.includes('对比') || text.includes('友商') || result.rivals.length > 0) {
+    if (!result.scenes.includes(2)) result.scenes.push(2);
+  }
+  
+  if (text.includes('云') || text.includes('IaaS')) result.scope = '云计算/IaaS';
+  if (text.includes('数据库')) result.scope = '数据库';
+  
+  // 判断场景（如果还没判断出来）
+  if (result.scenes.length === 0) {
+    result.scenes = detectScenes(result);
+  }
+  
+  return result;
+}
+
+function detectScenes(info) {
+  const scenes = [];
+  
+  // 场景一：有明确资质要求
+  if (info.hasScoreTable || info.reqText) {
+    scenes.push(1);
+  }
+  
+  // 场景二：有友商对比
+  if (info.rivals.length > 0) {
+    scenes.push(2);
+  }
+  
+  // 场景三：评分表可改，找加分点
+  if (info.scoreTableEditable) {
+    scenes.push(3);
+  }
+  
+  // 默认至少场景一
+  if (scenes.length === 0) scenes.push(1);
+  
+  return scenes;
+}
+
+function renderUnderstanding(info) {
+  const grid = document.getElementById('infoGrid');
+  
+  const items = [
+    {label:"客户名称", value:info.customer || '未识别', editable:!info.customer},
+    {label:"客户性质", value:info.customerType || '未识别', editable:!info.customerType},
+    {label:"资金来源", value:info.funding || '未识别', editable:!info.funding},
+    {label:"供货范围", value:info.scope || '未识别', editable:!info.scope},
+    {label:"是否有评分表", value:info.hasScoreTable === null ? '未识别' : (info.hasScoreTable ? '是' : '否'), editable:info.hasScoreTable === null},
+    {label:"评分表是否可改", value:info.scoreTableEditable === null ? '未识别' : (info.scoreTableEditable ? '是' : '否'), editable:info.scoreTableEditable === null},
+    {label:"对标友商", value:info.rivals.length > 0 ? info.rivals.join('、') : '未识别', editable:info.rivals.length === 0},
+  ];
+  
+  grid.innerHTML = items.map(item => 
+    `<div class="info-item">
+      <span class="label">${item.label}：</span>
+      <span class="value ${item.editable ? 'editable' : ''}" onclick="${item.editable ? 'editInfoItem(this)' : ''}">${item.value}</span>
+    </div>`
+  ).join('');
+}
+
+function editInfoItem(el) {
+  const current = el.textContent;
+  const label = el.parentElement.querySelector('.label').textContent.replace('：', '');
+  
+  let input;
+  if (label === '客户性质') {
+    input = document.createElement('select');
+    ['政府','事业单位','央企','国企','私企'].forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v; opt.textContent = v;
+      if (v === current) opt.selected = true;
+      input.appendChild(opt);
+    });
+  } else if (label === '资金来源') {
+    input = document.createElement('select');
+    ['财政资金','自有资金','国企资金','其他'].forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v; opt.textContent = v;
+      if (v === current) opt.selected = true;
+      input.appendChild(opt);
+    });
+  } else if (label === '供货范围') {
+    input = document.createElement('select');
+    ['云计算/IaaS','数据库','安全产品','音视频'].forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v; opt.textContent = v;
+      if (v === current) opt.selected = true;
+      input.appendChild(opt);
+    });
+  } else {
+    input = document.createElement('input');
+    input.value = current === '未识别' ? '' : current;
+    input.placeholder = '请输入' + label;
+  }
+  
+  input.style.cssText = 'font:inherit;padding:4px 8px;border:1px solid #2b6cf6;border-radius:6px;width:200px';
+  input.onblur = () => {
+    const newVal = input.value || current;
+    el.textContent = newVal;
+    // 更新 state
+    updateUnderstanding(label, newVal);
+  };
+  input.onkeydown = e => { if (e.key === 'Enter') input.blur(); };
+  
+  el.parentElement.replaceChild(input, el);
+  input.focus();
+}
+
+function updateUnderstanding(label, value) {
+  const map = {
+    '客户名称': 'customer',
+    '客户性质': 'customerType',
+    '资金来源': 'funding',
+    '供货范围': 'scope',
+    '是否有评分表': 'hasScoreTable',
+    '评分表是否可改': 'scoreTableEditable',
+    '对标友商': 'rivals',
+  };
+  const key = map[label];
+  if (key) {
+    if (key === 'rivals') {
+      state.understanding[key] = value.split('、').filter(v => v);
+    } else if (key === 'hasScoreTable' || key === 'scoreTableEditable') {
+      state.understanding[key] = value === '是' ? true : (value === '否' ? false : null);
+    } else {
+      state.understanding[key] = value;
+    }
+  }
+}
+
+function renderMissing(info) {
+  const list = document.getElementById('missingList');
+  const missing = [];
+  
+  if (!info.customer) missing.push({icon:"❓", question:"客户名称是什么？", hint:"请输入客户全称，如XX省财政厅、XX银行", type:"text", key:"customer"});
+  if (!info.customerType) missing.push({icon:"❓", question:"客户属于什么性质？", hint:"选择客户性质，用于判断合规口径", type:"select", key:"customerType", options:["政府","事业单位","央企","国企","私企"]});
+  if (!info.funding) missing.push({icon:"❓", question:"资金来源是什么？", hint:"选择资金来源，与政府敏感资质过滤相关", type:"select", key:"funding", options:["财政资金","自有资金","国企资金","其他"]});
+  if (!info.scope) missing.push({icon:"❓", question:"供货范围是什么？", hint:"选择产品/服务范围，用于检索对应资质", type:"select", key:"scope", options:["云计算/IaaS","数据库","安全产品","音视频"]});
+  if (info.rivals.length === 0 && info.hasScoreTable) missing.push({icon:"❓", question:"需要对比哪些友商？", hint:"输入友商名称，可选填", type:"text", key:"rivals"});
+  
+  state.missing = missing;
+  
+  if (missing.length === 0) {
+    list.innerHTML = '<div style="color:var(--ok);font-size:13px">✅ 信息已齐全，可以开始分析了</div>';
+    return;
+  }
+  
+  list.innerHTML = missing.map((m, i) => {
+    let inputHtml = '';
+    if (m.type === 'select') {
+      inputHtml = `<select onchange="updateMissing(${i}, this.value)" style="margin-top:6px;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px">
+        <option value="">请选择</option>
+        ${m.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+      </select>`;
+    } else {
+      inputHtml = `<input oninput="updateMissing(${i}, this.value)" placeholder="${m.hint}" style="margin-top:6px;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:300px" />`;
+    }
+    
+    return `<div class="missing-item">
+      <span class="icon">${m.icon}</span>
+      <div class="content">
+        <div class="question">${m.question}</div>
+        <div class="hint">${m.hint}</div>
+        ${inputHtml}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateMissing(index, value) {
+  if (index < state.missing.length) {
+    state.missing[index].value = value;
+  }
+}
+
+function addMoreInfo() {
+  const text = prompt('请补充其他信息（可选）：');
+  if (text) {
+    state.text += '\n\n补充说明：' + text;
+    alert('已添加补充说明');
+  }
+}
+
+function skipGuidance() {
+  startAnalysis();
+}
+
+/* ============ 开始分析 ============ */
+function startAnalysis() {
+  // 更新理解信息中的缺失项
+  state.missing.forEach(m => {
+    if (m.value) {
+      updateUnderstanding(m.key, m.value);
+    }
+  });
+  
+  // 隐藏输入页，显示结果页
+  document.getElementById('page-input').style.display = 'none';
+  document.getElementById('page-result').style.display = 'block';
+  
+  // 生成结果
+  generateResult();
+}
+
+/* ============ 生成结果 ============ */
+function generateResult() {
+  const info = state.understanding;
+  const scenes = info.scenes || [1];
+  
+  // 更新结论
+  updateConclusion(scenes);
+  
+  // 生成 Tabs
+  generateTabs(scenes);
+  
+  // 生成各面板内容
+  if (scenes.includes(1)) generateMeetTable();
+  if (scenes.includes(2)) generateCompareTable(info.rivals);
+  if (scenes.includes(3)) generateSuggestTable();
+}
+
+function updateConclusion(scenes) {
+  const data = MOCK_DATA.scene1.conclusion;
+  
+  document.getElementById('conclusionTitle').textContent = data.title;
+  document.getElementById('conclusionDesc').textContent = data.desc;
+  
+  const icon = document.getElementById('conclusionIcon');
+  icon.className = 'conclusion-icon ' + data.icon;
+  icon.textContent = data.icon === 'ok' ? '✅' : (data.icon === 'warn' ? '⚠️' : '❌');
+  
+  // 统计
+  const items = MOCK_DATA.scene1.items;
+  const ok = items.filter(i => i.status === 'ok').length;
+  const warn = items.filter(i => i.status === 'warn').length;
+  const bad = items.filter(i => i.status === 'bad').length;
+  
+  document.getElementById('statOk').textContent = ok;
+  document.getElementById('statWarn').textContent = warn;
+  document.getElementById('statBad').textContent = bad;
+}
+
+function generateTabs(scenes) {
+  const tabs = document.getElementById('resultTabs');
+  const tabConfig = [
+    {id:'meet', name:'📋 资质满足度', scene:1},
+    {id:'compare', name:'⚖️ 友商对比', scene:2},
+    {id:'suggest', name:'💡 加分建议', scene:3},
+  ];
+  
+  const activeTabs = tabConfig.filter(t => scenes.includes(t.scene));
+  
+  tabs.innerHTML = activeTabs.map((t, i) => 
+    `<button class="result-tab ${i === 0 ? 'active' : ''}" onclick="switchTab('${t.id}', this)">${t.name}</button>`
+  ).join('');
+  
+  // 显示第一个面板
+  document.querySelectorAll('.result-panel').forEach(p => p.classList.remove('active'));
+  if (activeTabs.length > 0) {
+    document.getElementById('panel-' + activeTabs[0].id).classList.add('active');
+  }
+}
+
+function switchTab(panelId, tabEl) {
+  // 更新 tab 样式
+  document.querySelectorAll('.result-tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+  
+  // 显示对应面板
+  document.querySelectorAll('.result-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + panelId).classList.add('active');
+}
+
+function generateMeetTable() {
+  const tbody = document.getElementById('meetBody');
+  const items = MOCK_DATA.scene1.items;
+  
+  tbody.innerHTML = items.map(item => {
+    const statusClass = item.status === 'ok' ? 'ok' : (item.status === 'warn' ? 'warn' : 'bad');
+    const statusText = item.status === 'ok' ? '满足' : (item.status === 'warn' ? '临期' : '缺失');
+    
+    return `<tr>
+      <td><b>${item.name}</b></td>
+      <td>${item.req}</td>
+      <td>${item.value}</td>
+      <td><span class="st ${statusClass}">${statusText}</span></td>
+      <td>${item.note || '-'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function generateCompareTable(rivals) {
+  const data = MOCK_DATA.scene2;
+  const tbody = document.getElementById('compareBody');
+  
+  // 更新友商名称
+  if (rivals.length > 0) document.getElementById('rival1Name').textContent = rivals[0] || '友商A';
+  if (rivals.length > 1) document.getElementById('rival2Name').textContent = rivals[1] || '友商B';
+  
+  // 优势/短板卡片
+  const cards = document.getElementById('advantageCards');
+  cards.innerHTML = `
+    <div class="adv-card adv">
+      <div class="card-header">✅ 优势项（${data.advItems.length}）</div>
+      <div class="card-body">${data.advItems.map(i => `<div>• ${i.text}</div>`).join('')}</div>
+    </div>
+    <div class="adv-card short">
+      <div class="card-header">⚠️ 短板项（${data.shortItems.length}）</div>
+      <div class="card-body">${data.shortItems.map(i => `<div>• ${i.text}</div>`).join('')}</div>
+    </div>
+  `;
+  
+  // 对比表格
+  tbody.innerHTML = data.items.map(item => {
+    const r1 = item.rivalStatus[0];
+    const r2 = item.rivalStatus[1];
+    const r1Text = r1.status === 'ok' ? '满足' : (r1.status === 'warn' ? '⚠️ ' + r1.value : '缺失');
+    const r2Text = r2.status === 'ok' ? '满足' : (r2.status === 'warn' ? '⚠️ ' + r2.value : '缺失');
+    
+    let adv = '';
+    if (item.tcloud.includes('一级') && r2.value && r2.value.includes('二级')) adv = '🏆 腾讯云等级更高';
+    else if (item.name.includes('案例') && item.tcloud.includes('3')) adv = '🏆 腾讯云六大行案例更多';
+    
+    return `<tr>
+      <td><b>${item.name}</b></td>
+      <td>${item.tcloud}</td>
+      <td>${r1Text}</td>
+      <td>${r2Text}</td>
+      <td>${adv || '-'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function generateSuggestTable() {
+  const tbody = document.getElementById('suggestBody');
+  const items = MOCK_DATA.scene3.suggestions;
+  
+  tbody.innerHTML = items.map(item => {
+    const valueClass = item.value === '高' ? 'ok' : 'warn';
+    return `<tr>
+      <td><b>${item.name}</b></td>
+      <td><span class="st ${valueClass}">${item.value}</span></td>
+      <td>${item.standard}</td>
+      <td>${item.speech}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ============ 结果页操作 ============ */
+function backToInput() {
+  document.getElementById('page-result').style.display = 'none';
+  document.getElementById('page-input').style.display = 'block';
+  document.getElementById('submitBtn').disabled = false;
+}
+
+function exportResult() {
+  alert('导出功能演示：将生成 PDF 报告\n\n（正式版将实现真实导出）');
+}
+
+function shareResult() {
+  alert('分享功能演示：将生成分享链接\n\n（正式版将实现真实分享）');
+}
+
+/* ============ 初始化 ============ */
+// 恢复之前的状态（如果有）
+try {
+  const saved = localStorage.getItem('bidguide_state');
+  if (saved) {
+    // 可以恢复之前的输入
+  }
+} catch(e) {}
+
+</script>
+</body>
+</html>
